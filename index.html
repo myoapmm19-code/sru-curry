@@ -41,7 +41,7 @@
     <section class="bg-white rounded-2xl shadow-md p-6 border border-orange-100">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <p class="text-sm text-gray-500">ยอดรวมสมทบทุนทั้งหมดขณะนี้</p>
+          <p class="text-sm text-gray-500">ยอดรวมสมทบทุนทั้งหมดขณะนี้ (ยืนยันโอนแล้ว)</p>
           <p id="total-amount" class="text-3xl md:text-4xl font-bold text-green-700 mt-1">฿ 0</p>
         </div>
         <div class="sm:text-right">
@@ -76,7 +76,7 @@
           </div>
           <button type="submit" id="submit-btn"
             class="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-2.5 px-4 rounded-xl transition cursor-pointer">
-            บันทึกรายการโอน
+            สร้าง QR พร้อมเพย์
           </button>
         </form>
         <p id="status-msg" class="text-xs mt-3 text-gray-500"></p>
@@ -89,7 +89,7 @@
           </span>
           <h2 class="text-lg font-bold mt-3">ช่องทางการร่วมสมทบทุน</h2>
           <p class="text-sm text-blue-200 mt-2">
-            กรอกชื่อและยอดเงินด้านซ้าย แล้วกดปุ่ม "บันทึกรายการโอน" ระบบจะสร้าง QR พร้อมเพย์ระบุยอดเงินให้สแกนทันทีครับ
+            กรอกข้อมูลและกดปุ่มด้านซ้ายเพื่อเปิด QR Code สแกนจ่าย แล้วกด "ยืนยันว่าโอนแล้ว" ระบบจึงจะบันทึกลงชีตและนับยอดรวมครับ
           </p>
         </div>
         <div class="bg-white/10 rounded-xl p-4 mt-6 space-y-1">
@@ -102,7 +102,7 @@
 
     <section class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-bold text-gray-800">ประวัติรายการโอน</h2>
+        <h2 class="text-lg font-bold text-gray-800">ประวัติรายการโอน (ยืนยันแล้ว)</h2>
         <button type="button" onclick="loadFromSheet(true)"
           class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-lg transition cursor-pointer">
           รีเฟรชข้อมูล
@@ -115,11 +115,11 @@
 
   </main>
 
-  <!-- กล่อง QR Code ที่เด้งขึ้นมาหลังกดปุ่มสีเขียว -->
+  <!-- กล่อง QR Code ที่รอให้สแกนก่อน แล้วค่อยกดยืนยันว่าโอนแล้ว -->
   <div id="qr-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
-      <span class="inline-block bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">
-        สแกน QR พร้อมเพย์เพื่อร่วมสมทบทุน
+      <span class="inline-block bg-amber-100 text-amber-800 text-xs font-semibold px-3 py-1 rounded-full">
+        สแกน QR แล้วกดยืนยันเพื่อบันทึกรายการ
       </span>
       <h3 id="qr-donor-name" class="text-lg font-bold text-gray-800 mt-3"></h3>
       <p id="qr-amount-text" class="text-3xl font-bold text-green-700 mt-1"></p>
@@ -131,12 +131,20 @@
 
       <p class="text-xs text-gray-700 font-semibold">พร้อมเพย์: 084-998-0851</p>
       <p class="text-xs text-gray-600 font-medium mt-0.5">ชื่อบัญชี: น.ส. สกฤตยา เล็กชม</p>
-      <p class="text-[11px] text-gray-400 mt-1">ยอดเงินล็อกตามที่กรอก ตรวจสอบชื่อบัญชีและยอดเงินก่อนยืนยันโอนครับ</p>
+      <p class="text-[11px] text-amber-700 mt-2">
+        หมายเหตุ: หากปิดหน้าต่างนี้โดยไม่กดยืนยัน ระบบจะไม่บันทึกรายการและไม่บวกยอดรวมครับ
+      </p>
 
-      <button type="button" onclick="closeQrModal()"
-        class="mt-5 w-full bg-gray-800 hover:bg-gray-900 text-white font-semibold py-2.5 rounded-xl transition cursor-pointer">
-        ปิดหน้าต่าง QR Code
-      </button>
+      <div class="mt-5 space-y-2">
+        <button type="button" id="confirm-paid-btn" onclick="confirmAndSaveDonation()"
+          class="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-2.5 rounded-xl transition cursor-pointer">
+          ยืนยันว่าโอนแล้ว (บันทึกลงชีต)
+        </button>
+        <button type="button" onclick="closeQrModal()"
+          class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-2 rounded-xl transition cursor-pointer text-sm">
+          ยกเลิก / ยังไม่โอน (ไม่บันทึก)
+        </button>
+      </div>
     </div>
   </div>
 
@@ -150,6 +158,7 @@
     const PROMPTPAY_ID = '0849980851';
     const GOAL = 20000;
     let items = [];
+    let pendingDonation = null;
 
     function esc(text) {
       return String(text || '')
@@ -207,6 +216,8 @@
     }
 
     function openQrModal(name, amount, message) {
+      pendingDonation = { name, amount, message };
+
       const modal = document.getElementById('qr-modal');
       const qrBox = document.getElementById('qr-box');
       qrBox.innerHTML = '';
@@ -216,7 +227,6 @@
       document.getElementById('qr-note-text').innerText = message ? `หมายเหตุ: ${message}` : '';
 
       const qrText = buildPromptPayPayload(PROMPTPAY_ID, amount) || '';
-
       new QRCode(qrBox, {
         text: qrText,
         width: 196,
@@ -224,14 +234,64 @@
         correctLevel: QRCode.CorrectLevel.M
       });
 
+      const confirmBtn = document.getElementById('confirm-paid-btn');
+      confirmBtn.disabled = false;
+      confirmBtn.innerText = 'ยืนยันว่าโอนแล้ว (บันทึกลงชีต)';
+
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
     function closeQrModal() {
+      pendingDonation = null;
       const modal = document.getElementById('qr-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+
+      const status = document.getElementById('status-msg');
+      status.className = 'text-xs mt-3 text-amber-700';
+      status.innerText = 'ยกเลิกรายการแล้ว ยังไม่ได้บันทึกลงชีตและไม่ได้บวกยอดรวมครับ';
+    }
+
+    async function confirmAndSaveDonation() {
+      if (!pendingDonation) return;
+
+      const { name, amount, message } = pendingDonation;
+      const confirmBtn = document.getElementById('confirm-paid-btn');
+      const status = document.getElementById('status-msg');
+
+      confirmBtn.disabled = true;
+      confirmBtn.innerText = 'กำลังบันทึก...';
+      status.className = 'text-xs mt-3 text-gray-500';
+      status.innerText = 'กำลังบันทึกรายการที่ยืนยันโอนแล้วลงชีตกลาง...';
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ name, amount, message })
+        });
+
+        document.getElementById('name-input').value = '';
+        document.getElementById('amount-input').value = '';
+        document.getElementById('note-input').value = '';
+
+        pendingDonation = null;
+        const modal = document.getElementById('qr-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+
+        status.className = 'text-xs mt-3 text-green-700 font-medium';
+        status.innerText = 'ยืนยันการโอนและบันทึกลงชีตเรียบร้อยแล้วครับ';
+
+        setTimeout(() => loadFromSheet(false), 1500);
+      } catch (err) {
+        confirmBtn.disabled = false;
+        confirmBtn.innerText = 'ยืนยันว่าโอนแล้ว (บันทึกลงชีต)';
+        status.className = 'text-xs mt-3 text-red-600';
+        status.innerText = 'บันทึกไม่สำเร็จ ลองกดยืนยันอีกครั้งครับ';
+      }
     }
 
     function draw() {
@@ -296,48 +356,14 @@
       } catch (err) {}
     }
 
-    document.getElementById('add-form').addEventListener('submit', async (e) => {
+    document.getElementById('add-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const nameEl = document.getElementById('name-input');
-      const amtEl = document.getElementById('amount-input');
-      const noteEl = document.getElementById('note-input');
-      const btn = document.getElementById('submit-btn');
-      const status = document.getElementById('status-msg');
-
-      const name = nameEl.value.trim();
-      const amount = Number(amtEl.value);
-      const message = noteEl.value.trim();
+      const name = document.getElementById('name-input').value.trim();
+      const amount = Number(document.getElementById('amount-input').value);
+      const message = document.getElementById('note-input').value.trim();
       if (!name || !amount || amount <= 0) return;
 
-      btn.disabled = true;
-      btn.innerText = 'กำลังบันทึก...';
-      status.className = 'text-xs mt-3 text-gray-500';
-      status.innerText = 'กำลังบันทึกลงชีตกลาง...';
-
-      try {
-        await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ name, amount, message })
-        });
-
-        openQrModal(name, amount, message);
-
-        nameEl.value = '';
-        amtEl.value = '';
-        noteEl.value = '';
-        status.className = 'text-xs mt-3 text-green-700 font-medium';
-        status.innerText = 'บันทึกรายการแล้ว และสร้าง QR พร้อมเพย์เรียบร้อยครับ';
-
-        setTimeout(() => loadFromSheet(false), 1500);
-      } catch (err) {
-        status.className = 'text-xs mt-3 text-red-600';
-        status.innerText = 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้งครับ';
-      } finally {
-        btn.disabled = false;
-        btn.innerText = 'บันทึกรายการโอน';
-      }
+      openQrModal(name, amount, message);
     });
 
     loadFromSheet(true);
