@@ -46,7 +46,7 @@
         </div>
         <div class="sm:text-right">
           <p class="text-sm text-gray-500">เป้าหมายโครงการ</p>
-          <p class="text-xl font-bold text-orange-600 mt-1">฿ 20,000</p>
+          <p class="text-xl font-bold text-orange-600 mt-1">฿ 4,000</p>
           <p id="donor-count" class="text-xs text-gray-500 mt-0.5">บันทึกรายการแล้ว 0 ครั้ง</p>
         </div>
       </div>
@@ -82,20 +82,10 @@
         <p id="status-msg" class="text-xs mt-3 text-gray-500"></p>
       </div>
 
-      <div class="bg-blue-950 text-white rounded-2xl shadow-sm p-6 flex flex-col justify-between">
-        <div>
-          <span class="inline-block bg-blue-800 text-blue-100 text-xs px-3 py-1 rounded-full">
-            THAI QR PAYMENT / พร้อมเพย์
-          </span>
-          <h2 class="text-lg font-bold mt-3">ช่องทางการร่วมสมทบทุน</h2>
-          <p class="text-sm text-blue-200 mt-2">
-            กรอกข้อมูลและกดปุ่มด้านซ้ายเพื่อเปิด QR Code สแกนจ่าย แล้วกด "ยืนยันว่าโอนแล้ว" ระบบจึงจะบันทึกลงชีตและนับยอดรวมครับ
-          </p>
-        </div>
-        <div class="bg-white/10 rounded-xl p-4 mt-6 space-y-1">
-          <p class="text-xs text-blue-200">พร้อมเพย์: <span class="font-semibold text-white">084-998-0851</span></p>
-          <p class="text-xs text-blue-200">ชื่อบัญชี</p>
-          <p class="text-base font-semibold">น.ส. สกฤตยา เล็กชม</p>
+      <div class="bg-blue-950 text-white rounded-2xl shadow-sm p-6 flex flex-col justify-center">
+        <div class="bg-white/10 rounded-xl p-5 space-y-1.5">
+          <p class="text-base font-semibold text-white">ธนาคารกสิกร 1991588619</p>
+          <p class="text-sm text-blue-100">นางสาว สกฤตยา เล็กชม</p>
         </div>
       </div>
     </section>
@@ -129,8 +119,8 @@
         <div id="qr-box" class="p-3 bg-white border border-gray-200 rounded-xl"></div>
       </div>
 
-      <p class="text-xs text-gray-700 font-semibold">พร้อมเพย์: 084-998-0851</p>
-      <p class="text-xs text-gray-600 font-medium mt-0.5">ชื่อบัญชี: น.ส. สกฤตยา เล็กชม</p>
+      <p class="text-xs text-gray-700 font-semibold">ธนาคารกสิกร 1991588619</p>
+      <p class="text-xs text-gray-600 font-medium mt-0.5">นางสาว สกฤตยา เล็กชม</p>
       <p class="text-[11px] text-amber-700 mt-2">
         หมายเหตุ: หากปิดหน้าต่างนี้โดยไม่กดยืนยัน ระบบจะไม่บันทึกรายการและไม่บวกยอดรวมครับ
       </p>
@@ -156,7 +146,7 @@
   <script>
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGh633Vzw3IEM5wrkLOPi204cDYSUkvkWwCM43wEVLNbFuJobwj8ZOwVE6bKjRqWczpw/exec';
     const PROMPTPAY_ID = '0849980851';
-    const GOAL = 20000;
+    const GOAL = 4000;
     let items = [];
     let pendingDonation = null;
 
