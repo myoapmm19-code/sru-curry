@@ -50,7 +50,7 @@
                 </div>
                 <div class="mt-4 md:mt-0 text-center md:text-right">
                     <span class="text-sm text-gray-500">เป้าหมายโครงการ</span>
-                    <div class="text-xl font-semibold text-orange-600">฿ 3,000</div>
+                    <div class="text-xl font-semibold text-orange-600">฿ <span id="goal-text">20,000</span></div>
                     <div class="text-sm text-gray-600 mt-1">ผู้ร่วมสนับสนุนแล้ว <span id="donor-count" class="font-bold text-green-700">0</span> ท่าน</div>
                 </div>
             </div>
@@ -68,12 +68,14 @@
                     <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
                         🏆 อันดับผู้ร่วมสนับสนุนสูงสุด
                     </h2>
-                    <span class="text-xs bg-orange-100 text-orange-700 px-3 py-1 rounded-full font-medium">
-                        อัปเดตเรียลไทม์
-                    </span>
+                    <button onclick="loadDonors()" class="text-xs bg-orange-100 hover:bg-orange-200 text-orange-700 px-3 py-1 rounded-full font-medium transition">
+                        🔄 รีเฟรชข้อมูล
+                    </button>
                 </div>
 
-                <div id="leaderboard-list" class="space-y-3"></div>
+                <div id="leaderboard-list" class="space-y-3">
+                    <div class="text-center py-8 text-gray-400">กำลังโหลดข้อมูล...</div>
+                </div>
             </section>
 
             <!-- คอลัมน์ขวา: ช่องทางโอนเงินและฟอร์มแจ้งยอด -->
@@ -117,7 +119,7 @@
                             <input type="text" id="donor-message" placeholder="เช่น เป็นกำลังใจให้ชุมชนครับ"
                                 class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none">
                         </div>
-                        <button type="submit"
+                        <button type="submit" id="submit-btn"
                             class="w-full bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold py-3 rounded-xl shadow-md transition transform active:scale-95">
                             ❤️ ส่งข้อมูลขึ้นกระดานอันดับ
                         </button>
@@ -131,7 +133,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 border-b pb-4">
                 <div>
                     <h2 class="text-2xl font-bold text-gray-800">📋 รายการโอนทั้งหมด (ว่าใครโอนมาบ้าง)</h2>
-                    <p class="text-sm text-gray-500">ตรวจสอบรายการทั้งหมด หรือกด "ลบ" รายการที่ไม่ต้องการออกได้ทันที</p>
+                    <p class="text-sm text-gray-500">ข้อมูลเชื่อมกับ Google Sheets แสดงตรงกันทุกเครื่อง</p>
                 </div>
                 <button onclick="clearAllDonors()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold px-3 py-2 rounded-lg transition self-start sm:self-auto">
                     🗑️ ล้างรายชื่อทั้งหมด
@@ -184,44 +186,66 @@
     </footer>
 
     <script>
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxlSiPzZzv2en-ofyFebbpZEG2zDNwIME8KPFRv4TUkBYHl3rvKfgnVRey8NPfqFWH_/exec';
         const GOAL_AMOUNT = 20000;
-        const STORAGE_KEY = 'sru_curry_donors_v2';
 
-        // แก้รายชื่อเริ่มต้นของคุณตรงนี้ได้เลยครับ
-        const defaultDonors = [
-            { name: "ชื่อของคุณ", amount: 500, message: "ร่วมสนับสนุนโครงการครับ" }
-        ];
+        let donors = [];
+        let isSubmitting = false;
 
-        let donors = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (!Array.isArray(donors)) {
-            donors = [...defaultDonors];
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(donors));
+        document.getElementById('goal-text').innerText = GOAL_AMOUNT.toLocaleString();
+
+        async function postToSheet(payload) {
+            await fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
         }
 
-        function saveAndRender() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(donors));
-            renderAll();
-        }
-
-        function deleteDonor(index) {
-            const target = donors[index];
-            if (!target) return;
-            if (confirm(`ยืนยันลบรายชื่อ "${target.name}" (฿${target.amount.toLocaleString()}) ใช่ไหมครับ?`)) {
-                donors.splice(index, 1);
-                saveAndRender();
+        async function loadDonors() {
+            const listEl = document.getElementById('leaderboard-list');
+            try {
+                const res = await fetch(`${APPS_SCRIPT_URL}?t=${Date.now()}`);
+                const data = await res.json();
+                donors = Array.isArray(data.items) ? data.items : [];
+                renderAll();
+            } catch (err) {
+                console.error(err);
+                listEl.innerHTML = `<div class="text-center py-8 text-red-500">โหลดข้อมูลไม่สำเร็จ ลองกดรีเฟรชข้อมูลอีกครั้งครับ</div>`;
             }
         }
 
-        function clearAllDonors() {
-            if (confirm('ยืนยันล้างรายชื่อผู้สนับสนุนทั้งหมดใช่ไหมครับ?')) {
-                donors = [];
-                saveAndRender();
+        async function deleteDonor(rowIndex, name, amount) {
+            if (!rowIndex || isSubmitting) return;
+            if (!confirm(`ยืนยันลบรายชื่อ "${name}" (฿${Number(amount).toLocaleString()}) ใช่ไหมครับ?`)) return;
+
+            isSubmitting = true;
+            try {
+                await postToSheet({ action: 'delete', rowIndex });
+                await new Promise(r => setTimeout(r, 900));
+                await loadDonors();
+            } finally {
+                isSubmitting = false;
+            }
+        }
+
+        async function clearAllDonors() {
+            if (isSubmitting) return;
+            if (!confirm('ยืนยันล้างรายชื่อผู้สนับสนุนทั้งหมดในชีตใช่ไหมครับ?')) return;
+
+            isSubmitting = true;
+            try {
+                await postToSheet({ action: 'clearAll' });
+                await new Promise(r => setTimeout(r, 900));
+                await loadDonors();
+            } finally {
+                isSubmitting = false;
             }
         }
 
         function renderAll() {
-            // เรียงลำดับจากยอดเงินมากไปน้อย
-            donors.sort((a, b) => b.amount - a.amount);
+            const sorted = [...donors].sort((a, b) => Number(b.amount) - Number(a.amount));
 
             const listEl = document.getElementById('leaderboard-list');
             const tableBodyEl = document.getElementById('all-transfers-body');
@@ -234,13 +258,14 @@
 
             let totalAmount = 0;
 
-            if (donors.length === 0) {
+            if (sorted.length === 0) {
                 listEl.innerHTML = `<div class="text-center py-8 text-gray-400">ยังไม่มีรายชื่อผู้สนับสนุน</div>`;
                 tableBodyEl.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-gray-400">ยังไม่มีรายการโอน</td></tr>`;
             }
 
-            donors.forEach((donor, index) => {
-                totalAmount += donor.amount;
+            sorted.forEach((donor, index) => {
+                const amt = Number(donor.amount) || 0;
+                totalAmount += amt;
                 const rank = index + 1;
 
                 let rankBadge = `<span class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 font-bold text-sm">${rank}</span>`;
@@ -257,7 +282,8 @@
                     cardStyle = "bg-orange-50 border-orange-300";
                 }
 
-                // แสดงบนกระดานจัดอันดับ
+                const safeName = String(donor.name || '').replace(/'/g, "\\'");
+
                 listEl.innerHTML += `
                     <div class="flex items-center justify-between p-4 rounded-xl border ${cardStyle}">
                         <div class="flex items-center gap-3">
@@ -268,23 +294,22 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-3">
-                            <span class="font-bold text-lg text-green-700">฿${donor.amount.toLocaleString()}</span>
-                            <button onclick="deleteDonor(${index})" title="ลบรายชื่อ" class="text-xs bg-red-100 hover:bg-red-200 text-red-700 px-2.5 py-1 rounded-lg">
+                            <span class="font-bold text-lg text-green-700">฿${amt.toLocaleString()}</span>
+                            <button onclick="deleteDonor(${donor.rowIndex}, '${safeName}', ${amt})" title="ลบรายชื่อ" class="text-xs bg-red-100 hover:bg-red-200 text-red-700 px-2.5 py-1 rounded-lg">
                                 ลบ
                             </button>
                         </div>
                     </div>
                 `;
 
-                // แสดงในตารางรายการโอนทั้งหมด
                 tableBodyEl.innerHTML += `
                     <tr class="hover:bg-gray-50">
                         <td class="p-3 font-medium text-gray-500">${rank}</td>
                         <td class="p-3 font-semibold text-gray-800">${donor.name}</td>
                         <td class="p-3 text-gray-600">${donor.message || '-'}</td>
-                        <td class="p-3 text-right font-bold text-green-700">฿${donor.amount.toLocaleString()}</td>
+                        <td class="p-3 text-right font-bold text-green-700">฿${amt.toLocaleString()}</td>
                         <td class="p-3 text-center">
-                            <button onclick="deleteDonor(${index})" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 px-2.5 py-1 rounded">
+                            <button onclick="deleteDonor(${donor.rowIndex}, '${safeName}', ${amt})" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 px-2.5 py-1 rounded">
                                 ลบ
                             </button>
                         </td>
@@ -293,22 +318,36 @@
             });
 
             totalEl.innerText = totalAmount.toLocaleString();
-            countEl.innerText = donors.length;
+            countEl.innerText = sorted.length;
             const percentage = Math.min((totalAmount / GOAL_AMOUNT) * 100, 100);
             progressEl.style.width = percentage + '%';
         }
 
-        document.getElementById('donate-form').addEventListener('submit', function(e) {
+        document.getElementById('donate-form').addEventListener('submit', async function(e) {
             e.preventDefault();
+            if (isSubmitting) return;
+
             const name = document.getElementById('donor-name').value.trim();
             const amount = parseFloat(document.getElementById('donor-amount').value);
             const message = document.getElementById('donor-message').value.trim();
+            const btn = document.getElementById('submit-btn');
 
             if (name && amount > 0) {
-                donors.push({ name, amount, message });
-                saveAndRender();
-                this.reset();
-                alert('บันทึกข้อมูลและจัดอันดับเรียบร้อยแล้วครับ!');
+                isSubmitting = true;
+                btn.disabled = true;
+                btn.textContent = 'กำลังบันทึกข้อมูล...';
+
+                try {
+                    await postToSheet({ name, amount, message });
+                    this.reset();
+                    await new Promise(r => setTimeout(r, 900));
+                    await loadDonors();
+                    alert('บันทึกข้อมูลและจัดอันดับเรียบร้อยแล้วครับ!');
+                } finally {
+                    isSubmitting = false;
+                    btn.disabled = false;
+                    btn.textContent = '❤️ ส่งข้อมูลขึ้นกระดานอันดับ';
+                }
             }
         });
 
@@ -318,7 +357,7 @@
             alert('คัดลอกเลขบัญชี ' + acc + ' เรียบร้อยแล้ว');
         }
 
-        renderAll();
+        loadDonors();
     </script>
 </body>
 </html>
