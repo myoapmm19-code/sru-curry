@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ร่วมสนับสนุนโครงการ - กลุ่มเครื่องแกง บ้านใหม่นิคม (SRU)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #fdf8f2;
+        }
+        .gradient-header {
+            background: linear-gradient(135deg, #1b4d3e 0%, #2e7d32 60%, #d84315 100%);
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <!-- ส่วนหัวเว็บไซต์ -->
+    <header class="gradient-header text-white py-12 px-4 shadow-lg">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="inline-block bg-yellow-400 text-green-950 font-semibold px-4 py-1 rounded-full text-sm mb-4 shadow">
+                สาขารัฐประศาสนศาสตร์ มหาวิทยาลัยราชภัฏสุราษฎร์ธานี (SRU)
+            </div>
+            <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-3 drop-shadow">
+                โครงการนักศึกษารัฐประศาสนศาสตร์<br>
+                <span class="text-yellow-300">ร่วมใจยกระดับวิสาหกิจชุมชนสู่ความทันสมัย</span>
+            </h1>
+            <p class="text-xl md:text-2xl font-medium text-orange-100 mb-2">
+                🌶️ กลุ่มเครื่องแกง บ้านใหม่นิคม
+            </p>
+            <p class="text-sm md:text-base text-green-100">
+                📍 หมู่ที่ 7 บ้านใหม่นิคม ตำบลขุนทะเล อำเภอเมือง จังหวัดสุราษฎร์ธานี
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8 space-y-10">
+
+        <!-- แถบแสดงยอดรวมการสนับสนุน -->
+        <section class="bg-white rounded-2xl shadow-md p-6 md:p-8 border-t-4 border-orange-500">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-4">
+                <div>
+                    <h2 class="text-lg font-medium text-gray-500">ยอดร่วมสมทบทุนทั้งหมดขณะนี้</h2>
+                    <div class="text-4xl md:text-5xl font-bold text-green-700 mt-1">
+                        ฿ <span id="total-amount">0</span>
+                    </div>
+                </div>
+                <div class="mt-4 md:mt-0 text-center md:text-right">
+                    <span class="text-sm text-gray-500">เป้าหมายโครงการ</span>
+                    <div class="text-xl font-semibold text-orange-600">฿ 3,000</div>
+                    <div class="text-sm text-gray-600 mt-1">ผู้ร่วมสนับสนุนแล้ว <span id="donor-count" class="font-bold text-green-700">0</span> ท่าน</div>
+                </div>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
+                <div id="progress-bar" class="bg-gradient-to-r from-green-500 to-orange-500 h-4 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </section>
+
+        <!-- ส่วนจัดอันดับผู้สนับสนุน & ฟอร์มร่วมสมทบทุน -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- คอลัมน์ซ้าย: กระดานจัดอันดับ -->
+            <section class="lg:col-span-7 bg-white rounded-2xl shadow-md p-6 border border-orange-100">
+                <div class="flex items-center justify-between mb-6 border-b pb-4">
+                    <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                        🏆 อันดับผู้ร่วมสนับสนุนสูงสุด
+                    </h2>
+                    <span class="text-xs bg-orange-100 text-orange-700 px-3 py-1 rounded-full font-medium">
+                        อัปเดตเรียลไทม์
+                    </span>
+                </div>
+
+                <div id="leaderboard-list" class="space-y-3"></div>
+            </section>
+
+            <!-- คอลัมน์ขวา: ช่องทางโอนเงินและฟอร์มแจ้งยอด -->
+            <section class="lg:col-span-5 space-y-6">
+                <div class="bg-gradient-to-br from-blue-900 to-blue-800 text-white rounded-2xl shadow-md p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-bold tracking-wider text-blue-200 text-sm">THAI QR PAYMENT / โอนผ่านบัญชี</span>
+                        <span class="bg-white text-blue-900 text-xs font-bold px-2 py-1 rounded">พร้อมเพย์ / ธนาคาร</span>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-4 backdrop-blur-sm border border-white/20 space-y-2">
+                        <p class="text-sm text-blue-200">ชื่อบัญชี</p>
+                        <p class="text-lg font-semibold">น.ส. สกฤตยา เล็กชม</p>
+                        <p class="text-sm text-blue-200 pt-2">เลขที่บัญชี</p>
+                        <div class="flex items-center justify-between">
+                            <p id="acc-number" class="text-2xl font-bold tracking-wider text-yellow-300">1991588619</p>
+                            <button onclick="copyAccount()" class="bg-yellow-400 hover:bg-yellow-300 text-blue-950 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                                คัดลอกเลขบัญชี
+                            </button>
+                        </div>
+                        <p class="text-xs text-blue-200 pt-1">เลขที่อ้างอิง: 004999199225797</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-md p-6 border border-green-100">
+                    <h3 class="text-xl font-bold text-green-800 mb-2">📝 แจ้งยอดเพื่อขึ้นอันดับ</h3>
+                    <p class="text-sm text-gray-500 mb-4">กรอกชื่อและยอดเงินเพื่อบันทึกเข้าสู่ระบบและจัดอันดับ</p>
+                    
+                    <form id="donate-form" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">ชื่อผู้สนับสนุน *</label>
+                            <input type="text" id="donor-name" required placeholder="เช่น คุณสมชาย ใจดี"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">จำนวนเงินที่สนับสนุน (บาท) *</label>
+                            <input type="number" id="donor-amount" required min="1" placeholder="ระบุจำนวนเงิน เช่น 500"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">ข้อความให้กำลังใจ (ไม่บังคับ)</label>
+                            <input type="text" id="donor-message" placeholder="เช่น เป็นกำลังใจให้ชุมชนครับ"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none">
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold py-3 rounded-xl shadow-md transition transform active:scale-95">
+                            ❤️ ส่งข้อมูลขึ้นกระดานอันดับ
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- ตารางดูรายการโอนทั้งหมด + ปุ่มลบรายชื่อ -->
+        <section class="bg-white rounded-2xl shadow-md p-6 border border-gray-200">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 border-b pb-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800">📋 รายการโอนทั้งหมด (ว่าใครโอนมาบ้าง)</h2>
+                    <p class="text-sm text-gray-500">ตรวจสอบรายการทั้งหมด หรือกด "ลบ" รายการที่ไม่ต้องการออกได้ทันที</p>
+                </div>
+                <button onclick="clearAllDonors()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold px-3 py-2 rounded-lg transition self-start sm:self-auto">
+                    🗑️ ล้างรายชื่อทั้งหมด
+                </button>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-100 text-gray-700 text-sm">
+                            <th class="p-3 rounded-tl-lg">#</th>
+                            <th class="p-3">ชื่อผู้สนับสนุน</th>
+                            <th class="p-3">ข้อความ</th>
+                            <th class="p-3 text-right">ยอดเงิน (บาท)</th>
+                            <th class="p-3 text-center rounded-tr-lg">จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="all-transfers-body" class="divide-y divide-gray-100 text-sm"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- วัตถุประสงค์และกิจกรรม -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl shadow-sm p-6 border-l-4 border-red-500">
+                <h3 class="text-xl font-bold text-red-700 mb-4">🎯 วัตถุประสงค์โครงการ</h3>
+                <ul class="space-y-2.5 text-gray-700">
+                    <li class="flex items-start gap-2"><span class="text-green-600 font-bold">✓</span> สนับสนุนงบประมาณในการพัฒนากลุ่มวิสาหกิจชุมชน</li>
+                    <li class="flex items-start gap-2"><span class="text-green-600 font-bold">✓</span> ปรับปรุงสถานที่ให้มีความเป็นระเบียบและทันสมัย</li>
+                    <li class="flex items-start gap-2"><span class="text-green-600 font-bold">✓</span> ส่งเสริมการมีส่วนร่วมระหว่างนักศึกษากับชุมชน</li>
+                    <li class="flex items-start gap-2"><span class="text-green-600 font-bold">✓</span> ยกระดับภาพลักษณ์และประชาสัมพันธ์ผลิตภัณฑ์ชุมชน</li>
+                </ul>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 border-l-4 border-green-600">
+                <h3 class="text-xl font-bold text-green-800 mb-4">⚙️ กิจกรรมที่ดำเนินการ</h3>
+                <ul class="space-y-2.5 text-gray-700">
+                    <li class="flex items-start gap-2"><span class="text-orange-500 font-bold">✓</span> ระดมทุนและจัดซื้ออุปกรณ์การผลิตที่ทันสมัย</li>
+                    <li class="flex items-start gap-2"><span class="text-orange-500 font-bold">✓</span> ปรับปรุงภูมิทัศน์และจัดทำป้ายประชาสัมพันธ์</li>
+                    <li class="flex items-start gap-2"><span class="text-orange-500 font-bold">✓</span> สร้างรายได้และอาชีพให้กับชุมชนอย่างยั่งยืน</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-green-950 text-green-200 text-center py-6 mt-12 text-sm">
+        <p class="font-medium text-white mb-1">"ร่วมเป็นพลังเล็กๆ เพื่อการพัฒนาชุมชนของเรา"</p>
+        <p>สาขารัฐประศาสนศาสตร์ มหาวิทยาลัยราชภัฏสุราษฎร์ธานี (SRU)</p>
+    </footer>
+
+    <script>
+        const GOAL_AMOUNT = 20000;
+        const STORAGE_KEY = 'sru_curry_donors_v2';
+
+        // แก้รายชื่อเริ่มต้นของคุณตรงนี้ได้เลยครับ
+        const defaultDonors = [
+            { name: "ชื่อของคุณ", amount: 500, message: "ร่วมสนับสนุนโครงการครับ" }
+        ];
+
+        let donors = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (!Array.isArray(donors)) {
+            donors = [...defaultDonors];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(donors));
+        }
+
+        function saveAndRender() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(donors));
+            renderAll();
+        }
+
+        function deleteDonor(index) {
+            const target = donors[index];
+            if (!target) return;
+            if (confirm(`ยืนยันลบรายชื่อ "${target.name}" (฿${target.amount.toLocaleString()}) ใช่ไหมครับ?`)) {
+                donors.splice(index, 1);
+                saveAndRender();
+            }
+        }
+
+        function clearAllDonors() {
+            if (confirm('ยืนยันล้างรายชื่อผู้สนับสนุนทั้งหมดใช่ไหมครับ?')) {
+                donors = [];
+                saveAndRender();
+            }
+        }
+
+        function renderAll() {
+            // เรียงลำดับจากยอดเงินมากไปน้อย
+            donors.sort((a, b) => b.amount - a.amount);
+
+            const listEl = document.getElementById('leaderboard-list');
+            const tableBodyEl = document.getElementById('all-transfers-body');
+            const totalEl = document.getElementById('total-amount');
+            const countEl = document.getElementById('donor-count');
+            const progressEl = document.getElementById('progress-bar');
+
+            listEl.innerHTML = '';
+            tableBodyEl.innerHTML = '';
+
+            let totalAmount = 0;
+
+            if (donors.length === 0) {
+                listEl.innerHTML = `<div class="text-center py-8 text-gray-400">ยังไม่มีรายชื่อผู้สนับสนุน</div>`;
+                tableBodyEl.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-gray-400">ยังไม่มีรายการโอน</td></tr>`;
+            }
+
+            donors.forEach((donor, index) => {
+                totalAmount += donor.amount;
+                const rank = index + 1;
+
+                let rankBadge = `<span class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 font-bold text-sm">${rank}</span>`;
+                let cardStyle = "bg-gray-50 border-gray-200";
+
+                if (rank === 1) {
+                    rankBadge = `<span class="text-2xl">🥇</span>`;
+                    cardStyle = "bg-yellow-50 border-yellow-400 shadow-sm";
+                } else if (rank === 2) {
+                    rankBadge = `<span class="text-2xl">🥈</span>`;
+                    cardStyle = "bg-slate-50 border-slate-300";
+                } else if (rank === 3) {
+                    rankBadge = `<span class="text-2xl">🥉</span>`;
+                    cardStyle = "bg-orange-50 border-orange-300";
+                }
+
+                // แสดงบนกระดานจัดอันดับ
+                listEl.innerHTML += `
+                    <div class="flex items-center justify-between p-4 rounded-xl border ${cardStyle}">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 text-center">${rankBadge}</div>
+                            <div>
+                                <div class="font-bold text-gray-800">${donor.name}</div>
+                                ${donor.message ? `<div class="text-xs text-gray-500">"${donor.message}"</div>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="font-bold text-lg text-green-700">฿${donor.amount.toLocaleString()}</span>
+                            <button onclick="deleteDonor(${index})" title="ลบรายชื่อ" class="text-xs bg-red-100 hover:bg-red-200 text-red-700 px-2.5 py-1 rounded-lg">
+                                ลบ
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                // แสดงในตารางรายการโอนทั้งหมด
+                tableBodyEl.innerHTML += `
+                    <tr class="hover:bg-gray-50">
+                        <td class="p-3 font-medium text-gray-500">${rank}</td>
+                        <td class="p-3 font-semibold text-gray-800">${donor.name}</td>
+                        <td class="p-3 text-gray-600">${donor.message || '-'}</td>
+                        <td class="p-3 text-right font-bold text-green-700">฿${donor.amount.toLocaleString()}</td>
+                        <td class="p-3 text-center">
+                            <button onclick="deleteDonor(${index})" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 px-2.5 py-1 rounded">
+                                ลบ
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            totalEl.innerText = totalAmount.toLocaleString();
+            countEl.innerText = donors.length;
+            const percentage = Math.min((totalAmount / GOAL_AMOUNT) * 100, 100);
+            progressEl.style.width = percentage + '%';
+        }
+
+        document.getElementById('donate-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('donor-name').value.trim();
+            const amount = parseFloat(document.getElementById('donor-amount').value);
+            const message = document.getElementById('donor-message').value.trim();
+
+            if (name && amount > 0) {
+                donors.push({ name, amount, message });
+                saveAndRender();
+                this.reset();
+                alert('บันทึกข้อมูลและจัดอันดับเรียบร้อยแล้วครับ!');
+            }
+        });
+
+        function copyAccount() {
+            const acc = document.getElementById('acc-number').innerText;
+            navigator.clipboard.writeText(acc);
+            alert('คัดลอกเลขบัญชี ' + acc + ' เรียบร้อยแล้ว');
+        }
+
+        renderAll();
+    </script>
+</body>
+</html>
