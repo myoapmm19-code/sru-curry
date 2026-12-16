@@ -218,6 +218,21 @@
         .replace(/"/g, '&quot;');
     }
 
+    function formatThaiDate(val) {
+      if (!val) return '';
+      const d = new Date(val);
+      if (isNaN(d.getTime())) return String(val);
+
+      const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+      const day = d.getDate();
+      const month = months[d.getMonth()];
+      const yearBE = d.getFullYear() + 543;
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+
+      return `${day} ${month} ${yearBE} ${hh}:${mm} น.`;
+    }
+
     function crc16(str) {
       let crc = 0xFFFF;
       for (let i = 0; i < str.length; i++) {
@@ -363,7 +378,7 @@
           <div>
             <p class="font-semibold text-gray-800">${esc(x.name || 'ไม่ระบุชื่อ')}</p>
             ${x.message ? `<p class="text-xs text-gray-500 mt-0.5">${esc(x.message)}</p>` : ''}
-            ${x.createdAt ? `<p class="text-[11px] text-gray-400 mt-0.5">${esc(x.createdAt)}</p>` : ''}
+            ${x.createdAt ? `<p class="text-[11px] text-gray-400 mt-0.5">${esc(formatThaiDate(x.createdAt))}</p>` : ''}
           </div>
           <div class="flex items-center gap-3 shrink-0">
             <span class="font-bold text-green-700 text-base">฿ ${Number(x.amount || 0).toLocaleString()}</span>
