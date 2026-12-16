@@ -19,14 +19,14 @@
 <body class="text-gray-800 antialiased">
 
   <header class="gradient-header text-white py-10 px-4 shadow-lg">
-    <div class="max-w-4xl mx-auto text-center">
+    <div class="max-w-3xl mx-auto text-center">
       <span class="inline-block bg-white/15 px-3 py-1 rounded-full text-xs md:text-sm mb-3">
         สาขารัฐประศาสนศาสตร์ มหาวิทยาลัยราชภัฏสุราษฎร์ธานี (SRU)
       </span>
-      <h1 class="text-2xl md:text-4xl font-bold leading-snug">
+      <h1 class="text-2xl md:text-3xl font-bold leading-snug">
         โครงการนักศึกษารัฐประศาสนศาสตร์ ร่วมใจยกระดับวิสาหกิจชุมชนสู่ความทันสมัย
       </h1>
-      <p class="mt-2 text-lg md:text-xl font-medium text-amber-200">
+      <p class="mt-2 text-lg font-medium text-amber-200">
         กลุ่มเครื่องแกง บ้านใหม่นิคม
       </p>
       <p class="text-xs md:text-sm text-green-100 mt-1">
@@ -35,7 +35,7 @@
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 -mt-6 space-y-6 pb-12">
+  <main class="max-w-3xl mx-auto px-4 -mt-6 space-y-6 pb-12">
 
     <section class="bg-white rounded-2xl shadow-md p-6 border border-orange-100">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -45,40 +45,39 @@
         </div>
         <div class="sm:text-right">
           <p class="text-sm text-gray-500">เป้าหมายโครงการ</p>
-          <p id="goal-text" class="text-xl font-bold text-orange-600 mt-1">฿ 20,000</p>
+          <p class="text-xl font-bold text-orange-600 mt-1">฿ 20,000</p>
           <p id="donor-count" class="text-xs text-gray-500 mt-0.5">บันทึกรายการแล้ว 0 ครั้ง</p>
         </div>
       </div>
       <div class="w-full bg-gray-200 rounded-full h-3 mt-4 overflow-hidden">
-        <div id="progress-bar" class="bg-green-600 h-3 rounded-full transition-all duration-500" style="width: 0%;"></div>
+        <div id="progress-bar" class="bg-green-600 h-3 rounded-full transition-all duration-300" style="width: 0%;"></div>
       </div>
     </section>
 
     <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
-        <h2 class="text-lg font-bold text-gray-800 mb-4">แจ้งรายการสมทบทุน</h2>
-        <form id="donate-form" class="space-y-3">
+        <h2 class="text-lg font-bold text-gray-800 mb-4">เพิ่มรายการที่โอนเข้ามา</h2>
+        <form id="add-form" class="space-y-3">
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">ชื่อผู้โอน / ชื่อผู้สนับสนุน *</label>
-            <input type="text" id="donor-name" required placeholder="เช่น คุณสมชาย / พี่นิด"
+            <label class="block text-sm font-medium text-gray-700 mb-1">ชื่อผู้โอน *</label>
+            <input type="text" id="name-input" required placeholder="เช่น คุณสมชาย / พี่นิด"
               class="w-full px-3.5 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-600" />
           </div>
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">จำนวนเงินที่โอน (บาท) *</label>
-            <input type="number" id="donor-amount" required min="1" step="any" placeholder="เช่น 100"
+            <label class="block text-sm font-medium text-gray-700 mb-1">จำนวนเงิน (บาท) *</label>
+            <input type="number" id="amount-input" required min="1" step="any" placeholder="เช่น 100"
               class="w-full px-3.5 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-600" />
           </div>
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">ข้อความ / หมายเหตุ (ไม่บังคับ)</label>
-            <input type="text" id="donor-message" placeholder="เช่น ร่วมสมทบทุนให้กลุ่มเครื่องแกง"
+            <label class="block text-sm font-medium text-gray-700 mb-1">หมายเหตุ (ไม่บังคับ)</label>
+            <input type="text" id="note-input" placeholder="เช่น โอนพร้อมเพย์แล้ว"
               class="w-full px-3.5 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-600" />
           </div>
-          <button type="submit" id="submit-btn"
+          <button type="submit"
             class="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-2.5 px-4 rounded-xl transition cursor-pointer">
-            บันทึกรายการโอน
+            เพิ่มลงประวัติทันที
           </button>
         </form>
-        <p id="status-msg" class="text-xs mt-3 text-gray-500"></p>
       </div>
 
       <div class="bg-blue-950 text-white rounded-2xl shadow-sm p-6 flex flex-col justify-between">
@@ -88,7 +87,7 @@
           </span>
           <h2 class="text-lg font-bold mt-3">ช่องทางการร่วมสมทบทุน</h2>
           <p class="text-sm text-blue-200 mt-2">
-            เมื่อโอนเงินเสร็จแล้ว กรอกชื่อและยอดเงินในช่องด้านซ้าย รายการจะขึ้นในประวัติทันทีครับ
+            กรอกชื่อและยอดเงินด้านซ้าย แล้วกดปุ่ม "เพิ่มลงประวัติทันที" ชื่อจะขึ้นด้านล่างทันทีครับ
           </p>
         </div>
         <div class="bg-white/10 rounded-xl p-4 mt-6">
@@ -100,22 +99,13 @@
 
     <section class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
       <div class="flex items-center justify-between mb-4">
-        <div class="flex items-center gap-2">
-          <h2 class="text-lg font-bold text-gray-800">ประวัติรายการผู้ร่วมสมทบทุน</h2>
-          <span class="inline-flex items-center gap-1 text-[11px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">
-            <span class="w-1.5 h-1.5 bg-green-600 rounded-full animate-pulse"></span>
-            เรียลไทม์
-          </span>
-        </div>
-        <button type="button" onclick="loadHistory(true)"
-          class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-lg transition cursor-pointer">
-          รีเฟรชประวัติ
+        <h2 class="text-lg font-bold text-gray-800">ประวัติรายการโอน</h2>
+        <button type="button" onclick="clearAll()"
+          class="text-xs text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition cursor-pointer">
+          ล้างทั้งหมด
         </button>
       </div>
-
-      <div id="history-list" class="divide-y divide-gray-100">
-        <p class="text-center py-6 text-gray-400 text-sm">กำลังโหลดประวัติรายการ...</p>
-      </div>
+      <div id="list-box" class="divide-y divide-gray-100"></div>
     </section>
 
   </main>
@@ -126,182 +116,94 @@
   </footer>
 
   <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwW3T2EShxJqYqamf1AXtwRjtNuNryMPnIgpMb-FQHd5WPwLwBivLcj8NS5LrijjgzqqA/exec';
-    const GOAL_AMOUNT = 20000;
-    const STORAGE_KEY = 'sru_curry_records_v1';
+    const GOAL = 20000;
+    const KEY = 'sru_curry_simple_history';
+    let items = JSON.parse(localStorage.getItem(KEY) || '[]');
 
-    let records = [];
-    let hasSyncedSheet = false;
-
-    document.getElementById('goal-text').innerText = '฿ ' + GOAL_AMOUNT.toLocaleString();
-
-    function escapeHtml(str) {
-      return String(str || '')
+    function esc(text) {
+      return String(text || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/"/g, '&quot;');
     }
 
-    function formatNowThai() {
-      const now = new Date();
-      const d = String(now.getDate()).padStart(2, '0');
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const y = now.getFullYear();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      return `${d}/${m}/${y} ${hh}:${mm}`;
+    function nowText() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yy = d.getFullYear();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      return `${dd}/${mm}/${yy} ${hh}:${mi}`;
     }
 
-    function saveLocalBackup() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-      } catch (e) {}
-    }
+    function saveAndDraw() {
+      localStorage.setItem(KEY, JSON.stringify(items));
 
-    function loadLocalBackup() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return [];
-      }
-    }
+      const total = items.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const pct = Math.min(100, Math.round((total / GOAL) * 100));
 
-    async function loadHistory(showLoading = false) {
-      const listEl = document.getElementById('history-list');
-      if (showLoading && records.length === 0) {
-        listEl.innerHTML = '<p class="text-center py-6 text-gray-400 text-sm">กำลังโหลดประวัติรายการ...</p>';
-      }
+      document.getElementById('total-amount').innerText = '฿ ' + total.toLocaleString();
+      document.getElementById('donor-count').innerText = `บันทึกรายการแล้ว ${items.length} ครั้ง`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
 
-      try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?t=${Date.now()}`);
-        const data = await res.json();
-        if (Array.isArray(data.items)) {
-          records = data.items;
-          hasSyncedSheet = true;
-          saveLocalBackup();
-        }
-      } catch (err) {
-        if (!hasSyncedSheet && records.length === 0) {
-          records = loadLocalBackup();
-        }
-      }
-      renderHistory();
-    }
-
-    function renderHistory() {
-      const totalEl = document.getElementById('total-amount');
-      const countEl = document.getElementById('donor-count');
-      const barEl = document.getElementById('progress-bar');
-      const listEl = document.getElementById('history-list');
-
-      const total = records.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
-      const percent = Math.min(100, Math.round((total / GOAL_AMOUNT) * 100));
-
-      totalEl.innerText = '฿ ' + total.toLocaleString();
-      countEl.innerText = `บันทึกรายการแล้ว ${records.length} ครั้ง`;
-      barEl.style.width = `${percent}%`;
-
-      if (records.length === 0) {
-        listEl.innerHTML = '<p class="text-center py-6 text-gray-400 text-sm">ยังไม่มีประวัติรายการโอน</p>';
+      const box = document.getElementById('list-box');
+      if (items.length === 0) {
+        box.innerHTML = '<p class="text-center py-6 text-gray-400 text-sm">ยังไม่มีรายการโอน</p>';
         return;
       }
 
-      listEl.innerHTML = records.map((item, index) => {
-        const amt = Number(item.amount) || 0;
-        const safeName = escapeHtml(item.name);
-        const safeMsg = escapeHtml(item.message);
-        const safeTime = escapeHtml(item.createdAt);
-
-        return `
-          <div class="py-3.5 flex items-center justify-between gap-4">
-            <div>
-              <p class="font-semibold text-gray-800">${safeName || 'ไม่ระบุชื่อ'}</p>
-              ${safeMsg ? `<p class="text-xs text-gray-500 mt-0.5">${safeMsg}</p>` : ''}
-              ${safeTime ? `<p class="text-[11px] text-gray-400 mt-0.5">${safeTime}</p>` : ''}
-            </div>
-            <div class="flex items-center gap-3 shrink-0">
-              <span class="font-bold text-green-700 text-base">฿ ${amt.toLocaleString()}</span>
-              <button type="button" onclick="deleteRecord(${index}, ${item.rowIndex || 'null'}, '${safeName.replace(/'/g, "\\'")}')"
-                class="text-xs text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 px-2 py-1 rounded cursor-pointer">
-                ลบ
-              </button>
-            </div>
+      box.innerHTML = items.map((x, i) => `
+        <div class="py-3.5 flex items-center justify-between gap-4">
+          <div>
+            <p class="font-semibold text-gray-800">${esc(x.name)}</p>
+            ${x.note ? `<p class="text-xs text-gray-500 mt-0.5">${esc(x.note)}</p>` : ''}
+            <p class="text-[11px] text-gray-400 mt-0.5">${esc(x.time)}</p>
           </div>
-        `;
-      }).join('');
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="font-bold text-green-700 text-base">฿ ${Number(x.amount).toLocaleString()}</span>
+            <button type="button" onclick="removeItem(${i})"
+              class="text-xs text-red-500 hover:text-red-700 bg-red-50 px-2 py-1 rounded cursor-pointer">
+              ลบ
+            </button>
+          </div>
+        </div>
+      `).join('');
     }
 
-    async function deleteRecord(index, rowIndex, name) {
-      if (!confirm(`ต้องการลบรายการของ "${name}" ใช่ไหมครับ?`)) return;
-      records.splice(index, 1);
-      saveLocalBackup();
-      renderHistory();
-
-      if (rowIndex) {
-        try {
-          await fetch(APPS_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'delete', rowIndex })
-          });
-        } catch (err) {}
-      }
+    function removeItem(index) {
+      items.splice(index, 1);
+      saveAndDraw();
     }
 
-    document.getElementById('donate-form').addEventListener('submit', async (e) => {
+    function clearAll() {
+      if (!confirm('ต้องการล้างประวัติทั้งหมดใช่ไหมครับ?')) return;
+      items = [];
+      saveAndDraw();
+    }
+
+    document.getElementById('add-form').addEventListener('submit', (e) => {
       e.preventDefault();
+      const nameEl = document.getElementById('name-input');
+      const amtEl = document.getElementById('amount-input');
+      const noteEl = document.getElementById('note-input');
 
-      const nameInput = document.getElementById('donor-name');
-      const amountInput = document.getElementById('donor-amount');
-      const msgInput = document.getElementById('donor-message');
-      const statusMsg = document.getElementById('status-msg');
-
-      const name = nameInput.value.trim();
-      const amount = Number(amountInput.value);
-      const message = msgInput.value.trim();
-
+      const name = nameEl.value.trim();
+      const amount = Number(amtEl.value);
+      const note = noteEl.value.trim();
       if (!name || !amount || amount <= 0) return;
 
-      const newItem = {
-        name,
-        amount,
-        message,
-        createdAt: formatNowThai()
-      };
+      items.unshift({ name, amount, note, time: nowText() });
+      saveAndDraw();
 
-      // แสดงชื่อและยอดเงินบนหน้าเว็บทันทีแบบเรียลไทม์
-      records.unshift(newItem);
-      saveLocalBackup();
-      renderHistory();
-
-      nameInput.value = '';
-      amountInput.value = '';
-      msgInput.value = '';
-      nameInput.focus();
-
-      statusMsg.className = 'text-xs mt-3 text-green-700 font-medium';
-      statusMsg.innerText = `ขึ้นประวัติ "${name}" จำนวน ฿ ${amount.toLocaleString()} เรียบร้อยแล้วครับ`;
-
-      // พยายามส่งสำรองไปที่ Google Sheet เบื้องหลังโดยไม่บล็อกหน้าเว็บ
-      try {
-        await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ name, amount, message })
-        });
-      } catch (err) {}
+      nameEl.value = '';
+      amtEl.value = '';
+      noteEl.value = '';
+      nameEl.focus();
     });
 
-    records = loadLocalBackup();
-    renderHistory();
-    loadHistory(false);
-    setInterval(() => loadHistory(false), 5000);
+    saveAndDraw();
   </script>
 </body>
 </html>
