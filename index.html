@@ -73,11 +73,12 @@
             <input type="text" id="note-input" placeholder="เช่น โอนพร้อมเพย์แล้ว"
               class="w-full px-3.5 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-600" />
           </div>
-          <button type="submit"
+          <button type="submit" id="submit-btn"
             class="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-2.5 px-4 rounded-xl transition cursor-pointer">
-            เพิ่มลงประวัติทันที
+            บันทึกรายการโอน
           </button>
         </form>
+        <p id="status-msg" class="text-xs mt-3 text-gray-500"></p>
       </div>
 
       <div class="bg-blue-950 text-white rounded-2xl shadow-sm p-6 flex flex-col justify-between">
@@ -87,7 +88,7 @@
           </span>
           <h2 class="text-lg font-bold mt-3">ช่องทางการร่วมสมทบทุน</h2>
           <p class="text-sm text-blue-200 mt-2">
-            กรอกชื่อและยอดเงินด้านซ้าย แล้วกดปุ่ม "เพิ่มลงประวัติทันที" ชื่อจะขึ้นด้านล่างทันทีครับ
+            ข้อมูลทุกเครื่องดึงจากชีตกลาง ทำให้ทั้งคอมและมือถือเห็นรายการตรงกันครับ
           </p>
         </div>
         <div class="bg-white/10 rounded-xl p-4 mt-6">
@@ -100,12 +101,14 @@
     <section class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
       <div class="flex items-center justify-between mb-4">
         <h2 class="text-lg font-bold text-gray-800">ประวัติรายการโอน</h2>
-        <button type="button" onclick="clearAll()"
-          class="text-xs text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition cursor-pointer">
-          ล้างทั้งหมด
+        <button type="button" onclick="loadFromSheet(true)"
+          class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-lg transition cursor-pointer">
+          รีเฟรชข้อมูล
         </button>
       </div>
-      <div id="list-box" class="divide-y divide-gray-100"></div>
+      <div id="list-box" class="divide-y divide-gray-100">
+        <p class="text-center py-6 text-gray-400 text-sm">กำลังโหลดข้อมูลจากชีต...</p>
+      </div>
     </section>
 
   </main>
@@ -116,9 +119,9 @@
   </footer>
 
   <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGh633Vzw3IEM5wrkLOPi204cDYSUkvkWwCM43wEVLNbFuJobwj8ZOwVE6bKjRqWczpw/exec';
     const GOAL = 20000;
-    const KEY = 'sru_curry_simple_history';
-    let items = JSON.parse(localStorage.getItem(KEY) || '[]');
+    let items = [];
 
     function esc(text) {
       return String(text || '')
@@ -128,19 +131,7 @@
         .replace(/"/g, '&quot;');
     }
 
-    function nowText() {
-      const d = new Date();
-      const dd = String(d.getDate()).padStart(2, '0');
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const yy = d.getFullYear();
-      const hh = String(d.getHours()).padStart(2, '0');
-      const mi = String(d.getMinutes()).padStart(2, '0');
-      return `${dd}/${mm}/${yy} ${hh}:${mi}`;
-    }
-
-    function saveAndDraw() {
-      localStorage.setItem(KEY, JSON.stringify(items));
-
+    function draw() {
       const total = items.reduce((s, x) => s + Number(x.amount || 0), 0);
       const pct = Math.min(100, Math.round((total / GOAL) * 100));
 
@@ -154,57 +145,98 @@
         return;
       }
 
-      box.innerHTML = items.map((x, i) => `
+      box.innerHTML = items.map((x) => `
         <div class="py-3.5 flex items-center justify-between gap-4">
           <div>
-            <p class="font-semibold text-gray-800">${esc(x.name)}</p>
-            ${x.note ? `<p class="text-xs text-gray-500 mt-0.5">${esc(x.note)}</p>` : ''}
-            <p class="text-[11px] text-gray-400 mt-0.5">${esc(x.time)}</p>
+            <p class="font-semibold text-gray-800">${esc(x.name || 'ไม่ระบุชื่อ')}</p>
+            ${x.message ? `<p class="text-xs text-gray-500 mt-0.5">${esc(x.message)}</p>` : ''}
+            ${x.createdAt ? `<p class="text-[11px] text-gray-400 mt-0.5">${esc(x.createdAt)}</p>` : ''}
           </div>
           <div class="flex items-center gap-3 shrink-0">
-            <span class="font-bold text-green-700 text-base">฿ ${Number(x.amount).toLocaleString()}</span>
-            <button type="button" onclick="removeItem(${i})"
-              class="text-xs text-red-500 hover:text-red-700 bg-red-50 px-2 py-1 rounded cursor-pointer">
-              ลบ
-            </button>
+            <span class="font-bold text-green-700 text-base">฿ ${Number(x.amount || 0).toLocaleString()}</span>
+            ${x.rowIndex ? `
+              <button type="button" onclick="deleteRow(${x.rowIndex})"
+                class="text-xs text-red-500 hover:text-red-700 bg-red-50 px-2 py-1 rounded cursor-pointer">
+                ลบ
+              </button>
+            ` : ''}
           </div>
         </div>
       `).join('');
     }
 
-    function removeItem(index) {
-      items.splice(index, 1);
-      saveAndDraw();
+    async function loadFromSheet(showMsg = false) {
+      const box = document.getElementById('list-box');
+      if (showMsg) {
+        box.innerHTML = '<p class="text-center py-6 text-gray-400 text-sm">กำลังโหลดข้อมูลจากชีต...</p>';
+      }
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?t=${Date.now()}`);
+        const data = await res.json();
+        items = Array.isArray(data.items) ? data.items : [];
+        draw();
+      } catch (err) {
+        box.innerHTML = '<p class="text-center py-6 text-red-500 text-sm">ยังดึงข้อมูลจากชีตไม่ได้ ลองกดรีเฟรชข้อมูลอีกครั้งครับ</p>';
+      }
     }
 
-    function clearAll() {
-      if (!confirm('ต้องการล้างประวัติทั้งหมดใช่ไหมครับ?')) return;
-      items = [];
-      saveAndDraw();
+    async function deleteRow(rowIndex) {
+      if (!confirm('ต้องการลบรายการนี้ใช่ไหมครับ?')) return;
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'delete', rowIndex })
+        });
+        setTimeout(() => loadFromSheet(false), 1200);
+      } catch (err) {}
     }
 
-    document.getElementById('add-form').addEventListener('submit', (e) => {
+    document.getElementById('add-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const nameEl = document.getElementById('name-input');
       const amtEl = document.getElementById('amount-input');
       const noteEl = document.getElementById('note-input');
+      const btn = document.getElementById('submit-btn');
+      const status = document.getElementById('status-msg');
 
       const name = nameEl.value.trim();
       const amount = Number(amtEl.value);
-      const note = noteEl.value.trim();
+      const message = noteEl.value.trim();
       if (!name || !amount || amount <= 0) return;
 
-      items.unshift({ name, amount, note, time: nowText() });
-      saveAndDraw();
+      btn.disabled = true;
+      btn.innerText = 'กำลังบันทึก...';
+      status.className = 'text-xs mt-3 text-gray-500';
+      status.innerText = 'กำลังบันทึกลงชีตกลาง...';
 
-      nameEl.value = '';
-      amtEl.value = '';
-      noteEl.value = '';
-      nameEl.focus();
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ name, amount, message })
+        });
+
+        nameEl.value = '';
+        amtEl.value = '';
+        noteEl.value = '';
+        status.className = 'text-xs mt-3 text-green-700 font-medium';
+        status.innerText = 'บันทึกรายการแล้ว กำลังอัปเดตข้อมูลให้ทุกเครื่อง...';
+
+        setTimeout(() => loadFromSheet(false), 1500);
+      } catch (err) {
+        status.className = 'text-xs mt-3 text-red-600';
+        status.innerText = 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้งครับ';
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'บันทึกรายการโอน';
+      }
     });
 
-    saveAndDraw();
+    loadFromSheet(true);
+    setInterval(() => loadFromSheet(false), 10000);
   </script>
 </body>
 </html>
-          
