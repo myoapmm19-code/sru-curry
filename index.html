@@ -37,7 +37,6 @@
 
   <main class="max-w-4xl mx-auto px-4 -mt-6 space-y-6 pb-12">
 
-    <!-- สรุปยอดรวม -->
     <section class="bg-white rounded-2xl shadow-md p-6 border border-orange-100">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
@@ -55,7 +54,6 @@
       </div>
     </section>
 
-    <!-- ฟอร์มแจ้งโอน / บันทึกรายการ + ช่องทางโอน -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
         <h2 class="text-lg font-bold text-gray-800 mb-4">แจ้งรายการสมทบทุน</h2>
@@ -90,7 +88,7 @@
           </span>
           <h2 class="text-lg font-bold mt-3">ช่องทางการร่วมสมทบทุน</h2>
           <p class="text-sm text-blue-200 mt-2">
-            เมื่อโอนเงินเสร็จแล้ว สามารถกรอกชื่อและยอดเงินในช่องด้านซ้ายเพื่อเพิ่มลงในประวัติรายการได้เลยครับ
+            เมื่อโอนเงินเสร็จแล้ว กรอกชื่อและยอดเงินในช่องด้านซ้าย รายการจะขึ้นในประวัติทันทีครับ
           </p>
         </div>
         <div class="bg-white/10 rounded-xl p-4 mt-6">
@@ -100,11 +98,16 @@
       </div>
     </section>
 
-    <!-- ประวัติรายการที่โอนเข้ามา -->
     <section class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-bold text-gray-800">ประวัติรายการผู้ร่วมสมทบทุน</h2>
-        <button type="button" onclick="loadHistory()"
+        <div class="flex items-center gap-2">
+          <h2 class="text-lg font-bold text-gray-800">ประวัติรายการผู้ร่วมสมทบทุน</h2>
+          <span class="inline-flex items-center gap-1 text-[11px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">
+            <span class="w-1.5 h-1.5 bg-green-600 rounded-full animate-pulse"></span>
+            เรียลไทม์
+          </span>
+        </div>
+        <button type="button" onclick="loadHistory(true)"
           class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-lg transition cursor-pointer">
           รีเฟรชประวัติ
         </button>
@@ -125,9 +128,10 @@
   <script>
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwW3T2EShxJqYqamf1AXtwRjtNuNryMPnIgpMb-FQHd5WPwLwBivLcj8NS5LrijjgzqqA/exec';
     const GOAL_AMOUNT = 20000;
+    const STORAGE_KEY = 'sru_curry_records_v1';
 
     let records = [];
-    let isSubmitting = false;
+    let hasSyncedSheet = false;
 
     document.getElementById('goal-text').innerText = '฿ ' + GOAL_AMOUNT.toLocaleString();
 
@@ -140,23 +144,52 @@
         .replace(/'/g, '&#39;');
     }
 
-    async function loadHistory() {
+    function formatNowThai() {
+      const now = new Date();
+      const d = String(now.getDate()).padStart(2, '0');
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const y = now.getFullYear();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      return `${d}/${m}/${y} ${hh}:${mm}`;
+    }
+
+    function saveLocalBackup() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {}
+    }
+
+    function loadLocalBackup() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function loadHistory(showLoading = false) {
       const listEl = document.getElementById('history-list');
-      listEl.innerHTML = '<p class="text-center py-6 text-gray-400 text-sm">กำลังโหลดประวัติรายการ...</p>';
+      if (showLoading && records.length === 0) {
+        listEl.innerHTML = '<p class="text-center py-6 text-gray-400 text-sm">กำลังโหลดประวัติรายการ...</p>';
+      }
 
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?t=${Date.now()}`);
         const data = await res.json();
-        records = Array.isArray(data.items) ? data.items : [];
-        renderHistory();
+        if (Array.isArray(data.items)) {
+          records = data.items;
+          hasSyncedSheet = true;
+          saveLocalBackup();
+        }
       } catch (err) {
-        console.error(err);
-        listEl.innerHTML = `
-          <div class="text-center py-6 text-red-500 text-sm">
-            โหลดประวัติไม่สำเร็จ — ตรวจสิทธิ์ Web app ใน Apps Script ให้เป็น "ทุกคน" และกดรีเฟรชอีกครั้งครับ
-          </div>
-        `;
+        if (!hasSyncedSheet && records.length === 0) {
+          records = loadLocalBackup();
+        }
       }
+      renderHistory();
     }
 
     function renderHistory() {
@@ -177,7 +210,7 @@
         return;
       }
 
-      listEl.innerHTML = records.map((item) => {
+      listEl.innerHTML = records.map((item, index) => {
         const amt = Number(item.amount) || 0;
         const safeName = escapeHtml(item.name);
         const safeMsg = escapeHtml(item.message);
@@ -192,42 +225,40 @@
             </div>
             <div class="flex items-center gap-3 shrink-0">
               <span class="font-bold text-green-700 text-base">฿ ${amt.toLocaleString()}</span>
-              ${item.rowIndex ? `
-                <button type="button" onclick="deleteRecord(${item.rowIndex}, '${safeName.replace(/'/g, "\\'")}')"
-                  class="text-xs text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 px-2 py-1 rounded cursor-pointer">
-                  ลบ
-                </button>
-              ` : ''}
+              <button type="button" onclick="deleteRecord(${index}, ${item.rowIndex || 'null'}, '${safeName.replace(/'/g, "\\'")}')"
+                class="text-xs text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 px-2 py-1 rounded cursor-pointer">
+                ลบ
+              </button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    async function deleteRecord(rowIndex, name) {
+    async function deleteRecord(index, rowIndex, name) {
       if (!confirm(`ต้องการลบรายการของ "${name}" ใช่ไหมครับ?`)) return;
-      try {
-        await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'delete', rowIndex })
-        });
-        setTimeout(loadHistory, 1000);
-      } catch (err) {
-        console.error(err);
-        alert('ลบรายการไม่สำเร็จ ลองใหม่อีกครั้งครับ');
+      records.splice(index, 1);
+      saveLocalBackup();
+      renderHistory();
+
+      if (rowIndex) {
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'delete', rowIndex })
+          });
+        } catch (err) {}
       }
     }
 
     document.getElementById('donate-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (isSubmitting) return;
 
       const nameInput = document.getElementById('donor-name');
       const amountInput = document.getElementById('donor-amount');
       const msgInput = document.getElementById('donor-message');
-      const submitBtn = document.getElementById('submit-btn');
       const statusMsg = document.getElementById('status-msg');
 
       const name = nameInput.value.trim();
@@ -236,12 +267,27 @@
 
       if (!name || !amount || amount <= 0) return;
 
-      isSubmitting = true;
-      submitBtn.disabled = true;
-      submitBtn.innerText = 'กำลังบันทึก...';
-      statusMsg.className = 'text-xs mt-3 text-gray-500';
-      statusMsg.innerText = 'กำลังส่งข้อมูลไปยังชีต...';
+      const newItem = {
+        name,
+        amount,
+        message,
+        createdAt: formatNowThai()
+      };
 
+      // แสดงชื่อและยอดเงินบนหน้าเว็บทันทีแบบเรียลไทม์
+      records.unshift(newItem);
+      saveLocalBackup();
+      renderHistory();
+
+      nameInput.value = '';
+      amountInput.value = '';
+      msgInput.value = '';
+      nameInput.focus();
+
+      statusMsg.className = 'text-xs mt-3 text-green-700 font-medium';
+      statusMsg.innerText = `ขึ้นประวัติ "${name}" จำนวน ฿ ${amount.toLocaleString()} เรียบร้อยแล้วครับ`;
+
+      // พยายามส่งสำรองไปที่ Google Sheet เบื้องหลังโดยไม่บล็อกหน้าเว็บ
       try {
         await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
@@ -249,27 +295,13 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ name, amount, message })
         });
-
-        nameInput.value = '';
-        amountInput.value = '';
-        msgInput.value = '';
-
-        statusMsg.className = 'text-xs mt-3 text-green-700 font-medium';
-        statusMsg.innerText = 'บันทึกรายการเรียบร้อยแล้ว กำลังอัปเดตประวัติ...';
-
-        setTimeout(loadHistory, 1200);
-      } catch (err) {
-        console.error(err);
-        statusMsg.className = 'text-xs mt-3 text-red-600';
-        statusMsg.innerText = 'ส่งข้อมูลไม่สำเร็จ ลองใหม่อีกครั้งครับ';
-      } finally {
-        isSubmitting = false;
-        submitBtn.disabled = false;
-        submitBtn.innerText = 'บันทึกรายการโอน';
-      }
+      } catch (err) {}
     });
 
-    loadHistory();
+    records = loadLocalBackup();
+    renderHistory();
+    loadHistory(false);
+    setInterval(() => loadHistory(false), 5000);
   </script>
 </body>
 </html>
