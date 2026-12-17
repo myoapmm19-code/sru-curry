@@ -8,6 +8,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       font-family: 'Prompt', sans-serif;
       background: radial-gradient(circle at top, #fff7ed 0%, #fdf8f2 55%, #f5efe6 100%);
@@ -59,6 +62,66 @@
 </head>
 <body class="text-gray-800 antialiased">
 
+  <!-- ปุ่มเมนู 3 ขีด มุมซ้ายบน -->
+  <button type="button" onclick="toggleMenu(true)" aria-label="เปิดเมนู"
+    class="fixed top-4 left-4 z-40 bg-white/90 hover:bg-white text-green-900 p-2.5 rounded-xl shadow-lg border border-green-100 backdrop-blur-sm transition cursor-pointer">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  </button>
+
+  <!-- พื้นหลังมืดตอนเปิดเมนู -->
+  <div id="menu-backdrop" onclick="toggleMenu(false)"
+    class="fixed inset-0 bg-black/50 z-50 hidden transition-opacity"></div>
+
+  <!-- แถบเมนูด้านข้าง (Drawer) -->
+  <aside id="side-menu"
+    class="fixed top-0 left-0 h-full w-72 max-w-[80vw] bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+    <div class="gradient-header text-white p-5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <img src="CA484C24-4A85-4DFC-8270-EBBDDE3CBB9F.png" alt="มาสคอต"
+          class="w-10 h-10 bg-white rounded-xl p-1 object-contain" />
+        <div>
+          <p class="font-bold text-sm leading-tight">กลุ่มเครื่องแกง</p>
+          <p class="text-xs text-amber-200">บ้านใหม่นิคม (SRU)</p>
+        </div>
+      </div>
+      <button type="button" onclick="toggleMenu(false)" aria-label="ปิดเมนู"
+        class="text-white/80 hover:text-white p-1.5 rounded-lg cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="flex-1 p-4 space-y-1.5 text-sm font-medium text-gray-700 overflow-y-auto">
+      <a href="#section-progress" onclick="toggleMenu(false)"
+        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-green-50 hover:text-green-800 transition">
+        <span>📊</span> ยอดรวมและเป้าหมาย
+      </a>
+      <a href="#section-gallery" onclick="toggleMenu(false)"
+        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-green-50 hover:text-green-800 transition">
+        <span>🖼️</span> ภาพบรรยากาศกลุ่ม
+      </a>
+      <a href="#section-donate" onclick="toggleMenu(false)"
+        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-green-50 hover:text-green-800 transition">
+        <span>💸</span> สร้าง QR พร้อมเพย์ / บันทึกยอด
+      </a>
+      <a href="#section-bank" onclick="toggleMenu(false)"
+        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-green-50 hover:text-green-800 transition">
+        <span>🏦</span> เลขบัญชีธนาคารกสิกรไทย
+      </a>
+      <a href="#section-history" onclick="toggleMenu(false)"
+        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-green-50 hover:text-green-800 transition">
+        <span>🧾</span> ประวัติผู้ร่วมสมทบทุน
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-gray-100 text-xs text-gray-500 text-center">
+      สาขารัฐประศาสนศาสตร์ ม.ราชภัฏสุราษฎร์ธานี
+    </div>
+  </aside>
+
   <header class="gradient-header text-white py-10 px-4 shadow-xl relative overflow-hidden">
     <div class="max-w-3xl mx-auto text-center relative z-10">
       <div class="flex items-center justify-center gap-3 mb-3">
@@ -90,7 +153,7 @@
 
   <main class="max-w-3xl mx-auto px-4 -mt-6 space-y-6 pb-12">
 
-    <section class="bg-white rounded-2xl shadow-md p-6 border border-orange-100">
+    <section id="section-progress" class="bg-white rounded-2xl shadow-md p-6 border border-orange-100 scroll-mt-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <p class="text-sm text-gray-500">ยอดรวมสมทบทุนทั้งหมดขณะนี้ (ยืนยันโอนแล้ว)</p>
@@ -107,7 +170,7 @@
       </div>
     </section>
 
-    <section class="bg-white rounded-2xl shadow-sm p-4 border border-orange-100">
+    <section id="section-gallery" class="bg-white rounded-2xl shadow-sm p-4 border border-orange-100 scroll-mt-6">
       <div class="flex items-center justify-between mb-2.5 px-1">
         <span class="text-sm font-semibold text-gray-800">ภาพบรรยากาศวิสาหกิจชุมชน</span>
         <span class="dukdik text-xs bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full font-medium">
@@ -118,7 +181,7 @@
         class="w-full max-h-80 object-cover rounded-xl" />
     </section>
 
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <section id="section-donate" class="grid grid-cols-1 md:grid-cols-2 gap-6 scroll-mt-6">
       <div class="bg-white rounded-2xl shadow-sm p-6 border border-orange-100">
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-lg font-bold text-gray-800">เพิ่มรายการที่โอนเข้ามา</h2>
@@ -143,303 +206,4 @@
               class="w-full px-3.5 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-600" />
           </div>
           <button type="submit" id="submit-btn"
-            class="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-2.5 px-4 rounded-xl transition cursor-pointer shadow-sm">
-            สร้าง QR พร้อมเพย์
-          </button>
-        </form>
-        <p id="status-msg" class="text-xs mt-3 text-gray-500"></p>
-      </div>
-
-      <div class="kbank-card-bg bg-emerald-950 text-white rounded-2xl shadow-sm p-6 flex flex-col justify-center overflow-hidden float-slow">
-        <div class="bg-black/35 backdrop-blur-xs rounded-xl p-5 space-y-1.5 border border-white/20">
-          <p class="text-base font-semibold text-white">ธนาคารกสิกร 1991588619</p>
-          <p class="text-sm text-emerald-100">นางสาว สกฤตยา เล็กชม</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="bg-white rounded-2xl shadow-sm p-6 border border-orange-100">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-bold text-gray-800">ประวัติรายการโอน (ยืนยันแล้ว)</h2>
-        <button type="button" onclick="loadFromSheet(true)"
-          class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-lg transition cursor-pointer">
-          รีเฟรชข้อมูล
-        </button>
-      </div>
-      <div id="list-box" class="divide-y divide-gray-100">
-        <p class="text-center py-6 text-gray-400 text-sm">กำลังโหลดข้อมูลจากชีต...</p>
-      </div>
-    </section>
-
-  </main>
-
-  <div id="qr-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
-      <div class="dukdik inline-block bg-amber-100 text-amber-800 text-xs font-semibold px-3 py-1 rounded-full">
-        สแกน QR แล้วกดยืนยันเพื่อบันทึกรายการ
-      </div>
-      <h3 id="qr-donor-name" class="text-lg font-bold text-gray-800 mt-3"></h3>
-      <p id="qr-amount-text" class="text-3xl font-bold text-green-700 mt-1"></p>
-      <p id="qr-note-text" class="text-xs text-gray-500 mt-1"></p>
-
-      <div class="flex justify-center my-4">
-        <div id="qr-box" class="p-3 bg-white border border-gray-200 rounded-xl"></div>
-      </div>
-
-      <p class="text-xs text-gray-700 font-semibold">ธนาคารกสิกร 1991588619</p>
-      <p class="text-xs text-gray-600 font-medium mt-0.5">นางสาว สกฤตยา เล็กชม</p>
-      <p class="text-[11px] text-amber-700 mt-2">
-        หมายเหตุ: หากปิดหน้าต่างนี้โดยไม่กดยืนยัน ระบบจะไม่บันทึกรายการและไม่บวกยอดรวมครับ
-      </p>
-
-      <div class="mt-5 space-y-2">
-        <button type="button" id="confirm-paid-btn" onclick="confirmAndSaveDonation()"
-          class="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-2.5 rounded-xl transition cursor-pointer">
-          ยืนยันว่าโอนแล้ว (บันทึกลงชีต)
-        </button>
-        <button type="button" onclick="closeQrModal()"
-          class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-2 rounded-xl transition cursor-pointer text-sm">
-          ยกเลิก / ยังไม่โอน (ไม่บันทึก)
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <footer class="bg-green-950 text-green-200 text-center py-6 mt-8 text-sm">
-    <p class="font-medium text-white mb-1">"ร่วมเป็นพลังเล็กๆ เพื่อการพัฒนาชุมชนของเรา"</p>
-    <p>สาขารัฐประศาสนศาสตร์ มหาวิทยาลัยราชภัฏสุราษฎร์ธานี (SRU)</p>
-  </footer>
-
-  <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGh633Vzw3IEM5wrkLOPi204cDYSUkvkWwCM43wEVLNbFuJobwj8ZOwVE6bKjRqWczpw/exec';
-    const PROMPTPAY_ID = '0849980851';
-    const GOAL = 4000;
-    let items = [];
-    let pendingDonation = null;
-
-    function esc(text) {
-      return String(text || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function formatThaiDate(val) {
-      if (!val) return '';
-      const d = new Date(val);
-      if (isNaN(d.getTime())) return String(val);
-
-      const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-      const day = d.getDate();
-      const month = months[d.getMonth()];
-      const yearBE = d.getFullYear() + 543;
-      const hh = String(d.getHours()).padStart(2, '0');
-      const mm = String(d.getMinutes()).padStart(2, '0');
-
-      return `${day} ${month} ${yearBE} ${hh}:${mm} น.`;
-    }
-
-    function crc16(str) {
-      let crc = 0xFFFF;
-      for (let i = 0; i < str.length; i++) {
-        crc ^= str.charCodeAt(i) << 8;
-        for (let j = 0; j < 8; j++) {
-          crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
-          crc &= 0xFFFF;
-        }
-      }
-      return crc.toString(16).toUpperCase().padStart(4, '0');
-    }
-
-    function tlv(tag, value) {
-      const len = String(value.length).padStart(2, '0');
-      return `${tag}${len}${value}`;
-    }
-
-    function buildPromptPayPayload(idRaw, amount) {
-      const digits = String(idRaw || '').replace(/\D/g, '');
-      if (!digits) return null;
-
-      let targetTag = '01';
-      let targetVal = digits;
-      if (digits.length === 10) {
-        targetTag = '01';
-        targetVal = '0066' + digits.slice(1);
-      } else if (digits.length === 13) {
-        targetTag = '02';
-        targetVal = digits;
-      } else {
-        return null;
-      }
-
-      const merchantInfo = tlv('00', 'A000000677010111') + tlv(targetTag, targetVal);
-      const amtStr = Number(amount).toFixed(2);
-      const body =
-        tlv('00', '01') +
-        tlv('01', '12') +
-        tlv('29', merchantInfo) +
-        tlv('53', '764') +
-        tlv('54', amtStr) +
-        tlv('58', 'TH') +
-        '6304';
-
-      return body + crc16(body);
-    }
-
-    function openQrModal(name, amount, message) {
-      pendingDonation = { name, amount, message };
-
-      const modal = document.getElementById('qr-modal');
-      const qrBox = document.getElementById('qr-box');
-      qrBox.innerHTML = '';
-
-      document.getElementById('qr-donor-name').innerText = `ผู้โอน: ${name}`;
-      document.getElementById('qr-amount-text').innerText = `฿ ${Number(amount).toLocaleString()}`;
-      document.getElementById('qr-note-text').innerText = message ? `หมายเหตุ: ${message}` : '';
-
-      const qrText = buildPromptPayPayload(PROMPTPAY_ID, amount) || '';
-      new QRCode(qrBox, {
-        text: qrText,
-        width: 196,
-        height: 196,
-        correctLevel: QRCode.CorrectLevel.M
-      });
-
-      const confirmBtn = document.getElementById('confirm-paid-btn');
-      confirmBtn.disabled = false;
-      confirmBtn.innerText = 'ยืนยันว่าโอนแล้ว (บันทึกลงชีต)';
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeQrModal() {
-      pendingDonation = null;
-      const modal = document.getElementById('qr-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-
-      const status = document.getElementById('status-msg');
-      status.className = 'text-xs mt-3 text-amber-700';
-      status.innerText = 'ยกเลิกรายการแล้ว ยังไม่ได้บันทึกลงชีตและไม่ได้บวกยอดรวมครับ';
-    }
-
-    async function confirmAndSaveDonation() {
-      if (!pendingDonation) return;
-
-      const { name, amount, message } = pendingDonation;
-      const confirmBtn = document.getElementById('confirm-paid-btn');
-      const status = document.getElementById('status-msg');
-
-      confirmBtn.disabled = true;
-      confirmBtn.innerText = 'กำลังบันทึก...';
-      status.className = 'text-xs mt-3 text-gray-500';
-      status.innerText = 'กำลังบันทึกรายการที่ยืนยันโอนแล้วลงชีตกลาง...';
-
-      try {
-        await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ name, amount, message })
-        });
-
-        document.getElementById('name-input').value = '';
-        document.getElementById('amount-input').value = '';
-        document.getElementById('note-input').value = '';
-
-        pendingDonation = null;
-        const modal = document.getElementById('qr-modal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-
-        status.className = 'text-xs mt-3 text-green-700 font-medium';
-        status.innerText = 'ยืนยันการโอนและบันทึกลงชีตเรียบร้อยแล้วครับ';
-
-        setTimeout(() => loadFromSheet(false), 1500);
-      } catch (err) {
-        confirmBtn.disabled = false;
-        confirmBtn.innerText = 'ยืนยันว่าโอนแล้ว (บันทึกลงชีต)';
-        status.className = 'text-xs mt-3 text-red-600';
-        status.innerText = 'บันทึกไม่สำเร็จ ลองกดยืนยันอีกครั้งครับ';
-      }
-    }
-
-    function draw() {
-      const total = items.reduce((s, x) => s + Number(x.amount || 0), 0);
-      const pct = Math.min(100, Math.round((total / GOAL) * 100));
-
-      document.getElementById('total-amount').innerText = '฿ ' + total.toLocaleString();
-      document.getElementById('donor-count').innerText = `บันทึกรายการแล้ว ${items.length} ครั้ง`;
-      document.getElementById('progress-bar').style.width = `${pct}%`;
-
-      const box = document.getElementById('list-box');
-      if (items.length === 0) {
-        box.innerHTML = '<p class="text-center py-6 text-gray-400 text-sm">ยังไม่มีรายการโอน</p>';
-        return;
-      }
-
-      box.innerHTML = items.map((x) => `
-        <div class="py-3.5 flex items-center justify-between gap-4">
-          <div>
-            <p class="font-semibold text-gray-800">${esc(x.name || 'ไม่ระบุชื่อ')}</p>
-            ${x.message ? `<p class="text-xs text-gray-500 mt-0.5">${esc(x.message)}</p>` : ''}
-            ${x.createdAt ? `<p class="text-[11px] text-gray-400 mt-0.5">${esc(formatThaiDate(x.createdAt))}</p>` : ''}
-          </div>
-          <div class="flex items-center gap-3 shrink-0">
-            <span class="font-bold text-green-700 text-base">฿ ${Number(x.amount || 0).toLocaleString()}</span>
-            ${x.rowIndex ? `
-              <button type="button" onclick="deleteRow(${x.rowIndex})"
-                class="text-xs text-red-500 hover:text-red-700 bg-red-50 px-2 py-1 rounded cursor-pointer">
-                ลบ
-              </button>
-            ` : ''}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    async function loadFromSheet(showMsg = false) {
-      const box = document.getElementById('list-box');
-      if (showMsg) {
-        box.innerHTML = '<p class="text-center py-6 text-gray-400 text-sm">กำลังโหลดข้อมูลจากชีต...</p>';
-      }
-      try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?t=${Date.now()}`);
-        const data = await res.json();
-        items = Array.isArray(data.items) ? data.items : [];
-        draw();
-      } catch (err) {
-        box.innerHTML = '<p class="text-center py-6 text-red-500 text-sm">ยังดึงข้อมูลจากชีตไม่ได้ ลองกดรีเฟรชข้อมูลอีกครั้งครับ</p>';
-      }
-    }
-
-    async function deleteRow(rowIndex) {
-      if (!confirm('ต้องการลบรายการนี้ใช่ไหมครับ?')) return;
-      try {
-        await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'delete', rowIndex })
-        });
-        setTimeout(() => loadFromSheet(false), 1200);
-      } catch (err) {}
-    }
-
-    document.getElementById('add-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('name-input').value.trim();
-      const amount = Number(document.getElementById('amount-input').value);
-      const message = document.getElementById('note-input').value.trim();
-      if (!name || !amount || amount <= 0) return;
-
-      openQrModal(name, amount, message);
-    });
-
-    loadFromSheet(true);
-    setInterval(() => loadFromSheet(false), 10000);
-  </script>
-</body>
-</html>
+            class="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-2.5 px-4 rounded
