@@ -167,7 +167,7 @@
     </div>
   </aside>
 
-  <header class="gradient-header text-white pt-14 pb-10 sm:py-10 px-4 shadow-xl relative overflow-hidden">
+  <header class="gradient-header text-white pt-14 pb-16 sm:pt-10 sm:pb-16 px-4 shadow-xl relative overflow-hidden">
     <div class="max-w-3xl mx-auto text-center relative z-10">
       <div class="flex items-center justify-center mb-3 pl-10 sm:pl-0">
         <span class="inline-block bg-white/15 backdrop-blur-sm pl-3.5 sm:px-3.5 pr-3.5 py-1.5 rounded-full text-[11px] sm:text-xs md:text-sm border border-white/20 leading-snug">
@@ -196,7 +196,7 @@
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 -mt-6 space-y-6 pb-12">
+  <main class="max-w-3xl mx-auto px-4 -mt-8 sm:-mt-9 space-y-6 pb-12">
 
     <!-- ยอดรวมและเป้าหมาย -->
     <section id="section-progress" class="bg-white rounded-2xl shadow-md p-6 border border-orange-100 scroll-mt-6">
@@ -282,9 +282,9 @@
       </div>
     </section>
 
-    <!-- ประวัติรายการโอน + ช่องค้นหา -->
-    <section id="section-history" class="bg-white rounded-2xl shadow-sm p-6 border border-orange-100 scroll-mt-6">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+    <!-- ประวัติรายการโอน + อันดับ 1-3 + ช่องค้นหา -->
+    <section id="section-history" class="bg-white rounded-2xl shadow-sm p-6 border border-orange-100 scroll-mt-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-lg font-bold text-gray-800">ประวัติรายการโอน (ยืนยันแล้ว)</h2>
         <div class="flex items-center gap-2">
           <button type="button" id="admin-toggle-btn" onclick="toggleAdminMode()"
@@ -298,19 +298,48 @@
         </div>
       </div>
 
+      <!-- กล่องยอดสมทบสูงสุด อันดับ 1 - 3 (ไม่เปิดเผยชื่อ) -->
+      <div id="top-ranks-box" class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <p class="text-xs font-bold text-amber-950">🏆 ยอดสมทบสูงสุด 3 ลำดับแรก</p>
+          <span class="text-[11px] text-amber-800">แสดงเฉพาะยอดเงิน</span>
+        </div>
+        <div id="top-ranks-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="bg-white/90 rounded-xl p-3 border border-amber-100 text-center">
+            <p class="text-xs font-semibold text-amber-700">อันดับ 1</p>
+            <p id="rank-1-amount" class="text-base font-bold text-green-700 mt-0.5">-</p>
+          </div>
+          <div class="bg-white/90 rounded-xl p-3 border border-amber-100 text-center">
+            <p class="text-xs font-semibold text-gray-600">อันดับ 2</p>
+            <p id="rank-2-amount" class="text-base font-bold text-green-700 mt-0.5">-</p>
+          </div>
+          <div class="bg-white/90 rounded-xl p-3 border border-amber-100 text-center">
+            <p class="text-xs font-semibold text-orange-700">อันดับ 3</p>
+            <p id="rank-3-amount" class="text-base font-bold text-green-700 mt-0.5">-</p>
+          </div>
+        </div>
+      </div>
+
       <!-- ช่องค้นหาชื่อผู้โอน / หมายเหตุ -->
-      <div class="relative mb-4">
-        <input type="text" id="search-input" oninput="draw()" placeholder="🔍 ค้นหาชื่อผู้โอน หรือหมายเหตุ..."
+      <div class="relative">
+        <input type="text" id="search-input" oninput="handleSearchInput()" placeholder="🔍 ค้นหาชื่อผู้โอน หรือหมายเหตุ..."
           class="w-full pl-3.5 pr-20 py-2 text-sm border border-gray-200 rounded-xl bg-orange-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-600 transition" />
         <button type="button" id="clear-search-btn" onclick="clearSearch()"
           class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-gray-500 hover:text-gray-800 bg-gray-100 hover:bg-gray-200 px-2.5 py-1 rounded-lg transition cursor-pointer">
           ล้าง
         </button>
       </div>
-      <p id="search-summary" class="text-xs text-gray-500 mb-2 hidden"></p>
+      <p id="search-summary" class="text-xs text-gray-500 hidden"></p>
 
       <div id="list-box" class="divide-y divide-gray-100">
         <p class="text-center py-6 text-gray-400 text-sm">กำลังโหลดข้อมูลจากชีต...</p>
+      </div>
+
+      <div id="expand-list-wrap" class="hidden pt-1 text-center">
+        <button type="button" id="expand-list-btn" onclick="toggleShowAll()"
+          class="text-xs font-semibold bg-orange-50 hover:bg-orange-100 text-orange-950 border border-orange-200 px-4 py-2 rounded-xl transition cursor-pointer">
+          ดูรายชื่อทั้งหมด
+        </button>
       </div>
     </section>
 
@@ -332,10 +361,10 @@
 
       <div class="mt-3.5 space-y-2 text-left">
         <div class="flex items-center gap-3 bg-orange-50/60 p-2.5 rounded-2xl border border-orange-100">
-          <img src="สกรีนช็อต 2026-12-17 182249.png" alt="บุญฤทธิ์ บัวลอย"
+          <img src="สกรีนช็อต 2026-12-17 182249.png" alt="นาย บุญฤทธิ์ บัวลอย"
             class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm shrink-0" />
           <div class="min-w-0 flex-1">
-            <p class="text-xs font-bold text-gray-800 truncate">บุญฤทธิ์ บัวลอย</p>
+            <p class="text-xs font-bold text-gray-800 truncate">นาย บุญฤทธิ์ บัวลอย</p>
             <span class="inline-block mt-0.5 text-[10px] bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-medium">
               ผู้จัดทำ / ระบบ
             </span>
@@ -465,9 +494,11 @@
     const PROMPTPAY_ID = '0849980851';
     const GOAL = 4000;
     const ADMIN_CODE = 'sru4000';
+    const PREVIEW_LIMIT = 6;
     let items = [];
     let pendingDonation = null;
     let isAdminUnlocked = false;
+    let showAllHistory = false;
 
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
@@ -531,7 +562,7 @@
     }
 
     async function copyPageLink() {
-      const url = window.location.href;
+      const url = `${window.location.origin}${window.location.pathname}`;
       const msgEl = document.getElementById('copy-link-msg');
       try {
         await navigator.clipboard.writeText(url);
@@ -621,9 +652,18 @@
       }
     });
 
+    function handleSearchInput() {
+      draw();
+    }
+
     function clearSearch() {
       const input = document.getElementById('search-input');
       if (input) input.value = '';
+      draw();
+    }
+
+    function toggleShowAll() {
+      showAllHistory = !showAllHistory;
       draw();
     }
 
@@ -778,6 +818,22 @@
       }
     }
 
+    function renderTopRanks() {
+      const sortedAmounts = items
+        .map((x) => Number(x.amount || 0))
+        .filter((n) => n > 0)
+        .sort((a, b) => b - a);
+
+      const rankIds = ['rank-1-amount', 'rank-2-amount', 'rank-3-amount'];
+      rankIds.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerText = sortedAmounts[idx] !== undefined
+          ? `฿ ${sortedAmounts[idx].toLocaleString()}`
+          : '-';
+      });
+    }
+
     function draw() {
       const total = items.reduce((s, x) => s + Number(x.amount || 0), 0);
       const rawPct = GOAL > 0 ? (total / GOAL) * 100 : 0;
@@ -792,6 +848,8 @@
         remaining > 0
           ? `ขาดอีก ฿ ${remaining.toLocaleString()} จะครบเป้าหมาย`
           : 'ครบเป้าหมาย ฿ 4,000 แล้วครับ!';
+
+      renderTopRanks();
 
       const searchEl = document.getElementById('search-input');
       const clearBtn = document.getElementById('clear-search-btn');
@@ -820,18 +878,37 @@
       }
 
       const box = document.getElementById('list-box');
+      const expandWrap = document.getElementById('expand-list-wrap');
+      const expandBtn = document.getElementById('expand-list-btn');
+
       if (items.length === 0) {
         box.innerHTML = '<p class="text-center py-6 text-gray-400 text-sm">ยังไม่มีรายการโอน</p>';
+        if (expandWrap) expandWrap.classList.add('hidden');
         return;
       }
 
       if (filtered.length === 0) {
         box.innerHTML = '<p class="text-center py-6 text-gray-400 text-sm">ไม่พบรายการที่ตรงกับคำค้นหาครับ</p>';
+        if (expandWrap) expandWrap.classList.add('hidden');
         return;
       }
 
-      box.innerHTML = filtered.map((x) => `
-        <div class="py-3.5 flex items-center justify-between gap-4">
+      const shouldLimit = !query && !showAllHistory && filtered.length > PREVIEW_LIMIT;
+      const visibleItems = shouldLimit ? filtered.slice(0, PREVIEW_LIMIT) : filtered;
+
+      if (expandWrap && expandBtn) {
+        if (!query && filtered.length > PREVIEW_LIMIT) {
+          expandWrap.classList.remove('hidden');
+          expandBtn.innerText = showAllHistory
+            ? 'ย่อรายการ (แสดง 6 รายการล่าสุด)'
+            : `ดูรายชื่อทั้งหมด (${filtered.length} รายการ)`;
+        } else {
+          expandWrap.classList.add('hidden');
+        }
+      }
+
+      box.innerHTML = visibleItems.map((x) => `
+        <div class="py-3 flex items-center justify-between gap-4">
           <div>
             <p class="font-semibold text-gray-800">${esc(x.name || 'ไม่ระบุชื่อ')}</p>
             ${x.message ? `<p class="text-xs text-gray-500 mt-0.5">${esc(x.message)}</p>` : ''}
