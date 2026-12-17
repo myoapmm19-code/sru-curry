@@ -75,10 +75,10 @@
 </head>
 <body class="text-gray-800 antialiased">
 
-  <!-- ปุ่มเมนู 3 ขีด มุมซ้ายบน -->
+  <!-- ปุ่มเมนู 3 ขีด มุมซ้ายบน (ปรับขนาดให้พอดีจอเล็ก) -->
   <button type="button" onclick="toggleMenu(true)" aria-label="เปิดเมนู"
-    class="fixed top-4 left-4 z-40 bg-white/90 hover:bg-white text-green-900 p-2.5 rounded-xl shadow-lg border border-green-100 backdrop-blur-sm transition cursor-pointer">
-    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+    class="fixed top-3.5 left-3.5 sm:top-4 sm:left-4 z-40 bg-white/95 hover:bg-white text-green-900 p-2 sm:p-2.5 rounded-xl shadow-lg border border-green-100 backdrop-blur-sm transition cursor-pointer">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
       <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
     </svg>
   </button>
@@ -143,10 +143,11 @@
     </div>
   </aside>
 
-  <header class="gradient-header text-white py-10 px-4 shadow-xl relative overflow-hidden">
+  <header class="gradient-header text-white pt-14 pb-10 sm:py-10 px-4 shadow-xl relative overflow-hidden">
     <div class="max-w-3xl mx-auto text-center relative z-10">
-      <div class="flex items-center justify-center gap-3 mb-3">
-        <span class="inline-block bg-white/15 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs md:text-sm border border-white/20">
+      <!-- เว้นระยะด้านซ้ายบนมือถือ (pl-11 sm:pl-3.5) ไม่ให้ปุ่ม 3 ขีดบังข้อความ -->
+      <div class="flex items-center justify-center mb-3 pl-10 sm:pl-0">
+        <span class="inline-block bg-white/15 backdrop-blur-sm pl-3.5 sm:px-3.5 pr-3.5 py-1.5 rounded-full text-[11px] sm:text-xs md:text-sm border border-white/20 leading-snug">
           สาขารัฐประศาสนศาสตร์ มหาวิทยาลัยราชภัฏสุราษฎร์ธานี (SRU)
         </span>
       </div>
@@ -157,10 +158,10 @@
             class="w-full h-full object-contain" />
         </div>
         <div class="text-center sm:text-left">
-          <h1 class="text-2xl md:text-3xl font-bold leading-snug">
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-bold leading-snug">
             โครงการนักศึกษารัฐประศาสนศาสตร์ ร่วมใจยกระดับวิสาหกิจชุมชนสู่ความทันสมัย
           </h1>
-          <p class="mt-1.5 text-lg font-semibold text-amber-200">
+          <p class="mt-1.5 text-base sm:text-lg font-semibold text-amber-200">
             กลุ่มเครื่องแกง บ้านใหม่นิคม
           </p>
         </div>
