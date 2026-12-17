@@ -469,6 +469,19 @@
     let pendingDonation = null;
     let isAdminUnlocked = false;
 
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      window.scrollTo(0, 0);
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    });
+    window.addEventListener('load', () => {
+      setTimeout(() => window.scrollTo(0, 0), 50);
+    });
+
     function toggleMenu(open) {
       const drawer = document.getElementById('side-menu');
       const backdrop = document.getElementById('menu-backdrop');
