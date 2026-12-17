@@ -19,7 +19,7 @@
 <body class="text-gray-800 antialiased min-h-screen flex flex-col">
 
   <header class="gradient-header text-white py-8 px-4 shadow-xl">
-    <div class="max-w-3xl mx-auto">
+    <div class="max-w-4xl mx-auto">
       <div class="flex items-center justify-between gap-3 mb-4">
         <a href="index.html"
           class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl border border-white/25 transition">
@@ -41,7 +41,7 @@
     </div>
   </header>
 
-  <main class="max-w-3xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
+  <main class="max-w-4xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
 
     <!-- ภาพบรรยากาศก่อนทำ -->
     <section class="bg-white rounded-2xl shadow-sm p-5 border border-orange-100 space-y-3">
@@ -52,21 +52,23 @@
         </span>
       </div>
       <p class="text-xs text-gray-500">
-        เก็บรูปภาพสภาพพื้นที่และบรรยากาศเริ่มต้นก่อนดำเนินโครงการ (อัปโหลดรูปลง GitHub แล้วแก้ชื่อไฟล์ใน src ได้เลยครับ)
+        ภาพสภาพพื้นที่และบรรยากาศเริ่มต้นก่อนดำเนินโครงการ (คลิกที่รูปเพื่อดูภาพขยายได้ครับ)
       </p>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-        <figure class="rounded-xl overflow-hidden border border-orange-100 bg-orange-50/40">
-          <img src="before-1.jpg" alt="ภาพบรรยากาศก่อนทำ 1"
-            class="w-full h-52 object-cover" />
+        <figure onclick="openLightbox('สกรีนช็อต 2026-12-17 185231.jpg', 'ภาพบรรยากาศก่อนทำ (1) — ป้ายวิสาหกิจชุมชนบ้านใหม่นิคม กลุ่มผลิตเครื่องแกงเพื่อจำหน่าย')"
+          class="rounded-xl overflow-hidden border border-orange-100 bg-orange-50/40 cursor-pointer group">
+          <img src="สกรีนช็อต 2026-12-17 185231.jpg" alt="ภาพบรรยากาศก่อนทำ 1"
+            class="w-full h-56 object-cover group-hover:scale-[1.02] transition duration-200" />
           <figcaption class="p-2.5 text-xs text-gray-600 font-medium">
             ภาพบรรยากาศก่อนทำ (1)
           </figcaption>
         </figure>
 
-        <figure class="rounded-xl overflow-hidden border border-orange-100 bg-orange-50/40">
-          <img src="before-2.jpg" alt="ภาพบรรยากาศก่อนทำ 2"
-            class="w-full h-52 object-cover" />
+        <figure onclick="openLightbox('สกรีนช็อต 2026-12-17 185223.jpg', 'ภาพบรรยากาศก่อนทำ (2) — ป้ายกลุ่มเครื่องแกง ม.7 ต.ขุนทะเล')"
+          class="rounded-xl overflow-hidden border border-orange-100 bg-orange-50/40 cursor-pointer group">
+          <img src="สกรีนช็อต 2026-12-17 185223.jpg" alt="ภาพบรรยากาศก่อนทำ 2"
+            class="w-full h-56 object-cover group-hover:scale-[1.02] transition duration-200" />
           <figcaption class="p-2.5 text-xs text-gray-600 font-medium">
             ภาพบรรยากาศก่อนทำ (2)
           </figcaption>
@@ -82,14 +84,38 @@
           กลุ่มเครื่องแกง บ้านใหม่นิคม
         </span>
       </div>
+      <p class="text-xs text-gray-500">
+        ภาพการลงพื้นที่พูดคุยและทำงานร่วมกับสมาชิกกลุ่มเครื่องแกง บ้านใหม่นิคม
+      </p>
 
-      <figure class="rounded-xl overflow-hidden border border-orange-100 bg-orange-50/40">
-        <img src="IMG_1774.jpg" alt="ภาพบรรยากาศกลุ่มเครื่องแกง บ้านใหม่นิคม"
-          class="w-full max-h-96 object-cover" />
-        <figcaption class="p-3 text-xs text-gray-600">
-          บรรยากาศการลงพื้นที่ร่วมกับกลุ่มเครื่องแกง บ้านใหม่นิคม ตำบลขุนทะเล อำเภอเมือง จังหวัดสุราษฎร์ธานี
-        </figcaption>
-      </figure>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
+        <figure onclick="openLightbox('สกรีนช็อต 2026-12-17 185424.jpg', 'ถ่ายหมู่ร่วมกับสมาชิกกลุ่มหน้าป้ายวิสาหกิจชุมชนบ้านใหม่นิคม กลุ่มเครื่องแกง')"
+          class="rounded-xl overflow-hidden border border-orange-100 bg-orange-50/40 cursor-pointer group">
+          <img src="สกรีนช็อต 2026-12-17 185424.jpg" alt="ถ่ายหมู่หน้าป้ายวิสาหกิจชุมชนบ้านใหม่นิคม"
+            class="w-full h-52 object-cover group-hover:scale-[1.02] transition duration-200" />
+          <figcaption class="p-2.5 text-xs text-gray-600 font-medium">
+            ถ่ายหมู่หน้าป้ายวิสาหกิจชุมชน
+          </figcaption>
+        </figure>
+
+        <figure onclick="openLightbox('สกรีนช็อต 2026-12-17 185415.jpg', 'ร่วมพูดคุยปรึกษาหารือและวางแผนร่วมกับกลุ่มเครื่องแกง')"
+          class="rounded-xl overflow-hidden border border-orange-100 bg-orange-50/40 cursor-pointer group">
+          <img src="สกรีนช็อต 2026-12-17 185415.jpg" alt="พูดคุยปรึกษาหารือร่วมกับกลุ่มเครื่องแกง"
+            class="w-full h-52 object-cover group-hover:scale-[1.02] transition duration-200" />
+          <figcaption class="p-2.5 text-xs text-gray-600 font-medium">
+            พูดคุยหารือร่วมกับกลุ่ม
+          </figcaption>
+        </figure>
+
+        <figure onclick="openLightbox('สกรีนช็อต 2026-12-17 185401.jpg', 'ลงพื้นที่สำรวจบริเวณป้ายกลุ่มเครื่องแกง ม.7 ต.ขุนทะเล')"
+          class="rounded-xl overflow-hidden border border-orange-100 bg-orange-50/40 cursor-pointer group">
+          <img src="สกรีนช็อต 2026-12-17 185401.jpg" alt="ลงพื้นที่บริเวณป้ายกลุ่มเครื่องแกง ม.7 ต.ขุนทะเล"
+            class="w-full h-52 object-cover group-hover:scale-[1.02] transition duration-200" />
+          <figcaption class="p-2.5 text-xs text-gray-600 font-medium">
+            ลงพื้นที่บริเวณป้ายกลุ่ม
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
     <div class="pt-1 text-center">
@@ -101,10 +127,46 @@
 
   </main>
 
+  <!-- หน้าต่างดูรูปขยาย -->
+  <div id="lightbox-modal" onclick="closeLightbox()"
+    class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-contain bg-black" />
+      <div class="p-4 flex items-center justify-between gap-3">
+        <p id="lightbox-caption" class="text-xs sm:text-sm text-gray-700 font-medium"></p>
+        <button type="button" onclick="closeLightbox()"
+          class="bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer shrink-0">
+          ปิด
+        </button>
+      </div>
+    </div>
+  </div>
+
   <footer class="bg-green-950 text-green-200 text-center py-6 mt-8 text-sm">
     <p class="font-medium text-white mb-1">"ร่วมเป็นพลังเล็กๆ เพื่อการพัฒนาชุมชนของเรา"</p>
     <p>สาขารัฐประศาสนศาสตร์ มหาวิทยาลัยราชภัฏสุราษฎร์ธานี (SRU)</p>
   </footer>
+
+  <script>
+    function openLightbox(src, caption) {
+      const modal = document.getElementById('lightbox-modal');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').innerText = caption || '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('lightbox-img').src = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
 
 </body>
 </html>
