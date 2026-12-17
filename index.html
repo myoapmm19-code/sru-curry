@@ -47,6 +47,16 @@
         transform: translateY(-5px);
       }
     }
+    @keyframes popCute {
+      0% {
+        opacity: 0;
+        transform: scale(0.9) translateY(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
     .dukdik {
       display: inline-block;
       animation: dukdik 1.8s ease-in-out infinite;
@@ -57,6 +67,9 @@
     }
     .float-slow {
       animation: floatSlow 2.8s ease-in-out infinite;
+    }
+    .pop-cute {
+      animation: popCute 0.22s ease-out forwards;
     }
   </style>
 </head>
@@ -291,6 +304,39 @@
 
   </main>
 
+  <!-- หน้าต่างเล็กๆ น่ารักกลางจอสำหรับใส่รหัสแอดมิน -->
+  <div id="admin-modal" class="fixed inset-0 bg-black/55 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
+    <div class="pop-cute bg-white rounded-3xl max-w-xs w-full p-6 text-center shadow-2xl border-2 border-amber-200 relative">
+      <div class="dukdik mx-auto w-16 h-16 bg-amber-50 rounded-2xl border border-amber-200 flex items-center justify-center p-1.5 shadow-sm">
+        <img src="CA484C24-4A85-4DFC-8270-EBBDDE3CBB9F.png" alt="มาสคอตแอดมิน"
+          class="w-full h-full object-contain" />
+      </div>
+
+      <span class="inline-block mt-3 text-[11px] font-semibold bg-amber-100 text-amber-900 px-3 py-0.5 rounded-full">
+        🔐 ยืนยันตัวตนแอดมิน
+      </span>
+      <h3 class="text-base font-bold text-gray-800 mt-1.5">กรอกรหัสผ่านผู้ดูแล</h3>
+      <p class="text-xs text-gray-500 mt-0.5">เพื่อเปิดใช้งานปุ่มลบรายการโอน</p>
+
+      <form id="admin-pass-form" class="mt-4 space-y-2.5">
+        <input type="password" id="admin-code-input" autocomplete="off" placeholder="พิมพ์รหัสแอดมิน..."
+          class="w-full px-3.5 py-2.5 text-center text-sm tracking-wider border border-gray-300 rounded-2xl bg-orange-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-600 transition" />
+        <p id="admin-error-msg" class="text-xs text-red-500 font-medium min-h-[16px]"></p>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="closeAdminModal()"
+            class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold py-2.5 rounded-xl transition cursor-pointer">
+            ยกเลิก
+          </button>
+          <button type="submit"
+            class="bg-green-700 hover:bg-green-800 text-white text-xs font-semibold py-2.5 rounded-xl transition cursor-pointer shadow-sm">
+            ปลดล็อก ✨
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- หน้าต่าง QR พร้อมเพย์ -->
   <div id="qr-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
@@ -357,7 +403,10 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') toggleMenu(false);
+      if (e.key === 'Escape') {
+        toggleMenu(false);
+        closeAdminModal();
+      }
     });
 
     async function copyText(text, successMessage) {
@@ -422,6 +471,23 @@
       if (msgEl) msgEl.innerText = 'ดาวน์โหลดรูป QR Code แล้วครับ';
     }
 
+    function openAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      const input = document.getElementById('admin-code-input');
+      const errMsg = document.getElementById('admin-error-msg');
+      input.value = '';
+      errMsg.innerText = '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
     function toggleAdminMode() {
       const btn = document.getElementById('admin-toggle-btn');
       if (isAdminUnlocked) {
@@ -430,17 +496,25 @@
         draw();
         return;
       }
+      openAdminModal();
+    }
 
-      const inputCode = prompt('กรอกรหัสแอดมินเพื่อเปิดปุ่มลบรายการ:');
-      if (inputCode === null) return;
-      if (inputCode.trim() === ADMIN_CODE) {
+    document.getElementById('admin-pass-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('admin-code-input');
+      const errMsg = document.getElementById('admin-error-msg');
+      const btn = document.getElementById('admin-toggle-btn');
+
+      if (input.value.trim() === ADMIN_CODE) {
         isAdminUnlocked = true;
         btn.innerText = '🔓 ออกจากโหมดแอดมิน';
+        closeAdminModal();
         draw();
       } else {
-        alert('รหัสแอดมินไม่ถูกต้องครับ');
+        errMsg.innerText = 'รหัสไม่ถูกต้อง ลองใหม่อีกครั้งน้า';
+        input.focus();
       }
-    }
+    });
 
     function clearSearch() {
       const input = document.getElementById('search-input');
@@ -681,3 +755,37 @@
         const data = await res.json();
         items = Array.isArray(data.items) ? data.items : [];
         draw();
+      } catch (err) {
+        box.innerHTML = '<p class="text-center py-6 text-red-500 text-sm">ยังดึงข้อมูลจากชีตไม่ได้ ลองกดรีเฟรชข้อมูลอีกครั้งครับ</p>';
+      }
+    }
+
+    async function deleteRow(rowIndex) {
+      if (!isAdminUnlocked) return;
+      if (!confirm('ต้องการลบรายการนี้ใช่ไหมครับ?')) return;
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'delete', rowIndex })
+        });
+        setTimeout(() => loadFromSheet(false), 1200);
+      } catch (err) {}
+    }
+
+    document.getElementById('add-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name-input').value.trim();
+      const amount = Number(document.getElementById('amount-input').value);
+      const message = document.getElementById('note-input').value.trim();
+      if (!name || !amount || amount <= 0) return;
+
+      openQrModal(name, amount, message);
+    });
+
+    loadFromSheet(true);
+    setInterval(() => loadFromSheet(false), 10000);
+  </script>
+</body>
+</html>
