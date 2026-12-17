@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ช่องทางการติดต่อ - กลุ่มเครื่องแกง บ้านใหม่นิคม (SRU)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: radial-gradient(circle at top, #fff7ed 0%, #fdf8f2 55%, #f5efe6 100%);
+    }
+    .gradient-header {
+      background: linear-gradient(135deg, #1b4d3e 0%, #2e7d32 58%, #d84315 100%);
+    }
+    .mascot-badge {
+      background: linear-gradient(145deg, #fffdf9 0%, #ffedd5 100%);
+      border: 1.5px solid rgba(253, 230, 138, 0.9);
+      box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.28), 0 0 0 4px rgba(255, 255, 255, 0.2);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .mascot-badge:hover {
+      transform: scale(1.06);
+    }
+    @keyframes dukdik {
+      0%, 100% {
+        transform: translateY(0px) rotate(-2deg) scale(1);
+      }
+      25% {
+        transform: translateY(-6px) rotate(2.5deg) scale(1.02);
+      }
+      50% {
+        transform: translateY(0px) rotate(-1deg) scale(0.99);
+      }
+      75% {
+        transform: translateY(-4px) rotate(2deg) scale(1.01);
+      }
+    }
+    .dukdik {
+      display: inline-block;
+      animation: dukdik 2s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+  </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ปุ่มเมนู 3 ขีด มุมซ้ายบน -->
+  <button type="button" onclick="toggleMenu(true)" aria-label="เปิดเมนู"
+    class="fixed top-3.5 left-3.5 sm:top-4 sm:left-4 z-40 bg-white/95 hover:bg-white text-green-900 p-2 sm:p-2.5 rounded-xl shadow-lg border border-green-100 backdrop-blur-sm transition cursor-pointer">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  </button>
+
+  <div id="menu-backdrop" onclick="toggleMenu(false)"
+    class="fixed inset-0 bg-black/50 z-50 hidden transition-opacity"></div>
+
+  <!-- แถบเมนูด้านข้าง -->
+  <aside id="side-menu"
+    class="fixed top-0 left-0 h-full w-72 max-w-[80vw] bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+    <div class="gradient-header text-white p-5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="mascot-badge w-11 h-11 rounded-full flex items-center justify-center p-1.5 shrink-0">
+          <img src="CA484C24-4A85-4DFC-8270-EBBDDE3CBB9F.png" alt="มาสคอต"
+            class="w-full h-full object-contain" />
+        </div>
+        <div>
+          <p class="font-bold text-sm leading-tight">กลุ่มเครื่องแกง</p>
+          <p class="text-xs text-amber-200">บ้านใหม่นิคม (SRU)</p>
+        </div>
+      </div>
+      <button type="button" onclick="toggleMenu(false)" aria-label="ปิดเมนู"
+        class="text-white/80 hover:text-white p-1.5 rounded-lg cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="flex-1 p-4 space-y-1.5 text-sm font-medium text-gray-700 overflow-y-auto">
+      <a href="index.html#section-progress"
+        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-green-50 hover:text-green-800 transition">
+        <span>📊</span> ยอดรวมและเป้าหมาย
+      </a>
+      <a href="gallery.html"
+        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-green-50 hover:text-green-800 transition">
+        <span>🖼️</span> ภาพบรรยากาศวิสาหกิจชุมชน
+      </a>
+      <a href="expenses.html"
+        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-green-50 hover:text-green-800 transition">
+        <span>🧾</span> รายการใช้จ่ายโครงการ
+      </a>
+      <a href="contact.html"
+        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-green-50 text-green-900 font-semibold transition">
+        <span>📞</span> ช่องทางการติดต่อ
+      </a>
+      <a href="index.html#section-donate"
+        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-green-50 hover:text-green-800 transition">
+        <span>💸</span> สร้าง QR พร้อมเพย์ / บันทึกยอด
+      </a>
+      <a href="index.html#section-history"
+        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-green-50 hover:text-green-800 transition">
+        <span>📜</span> ประวัติผู้ร่วมสมทบทุน
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-gray-100 text-xs text-gray-500 text-center">
+      สาขารัฐประศาสนศาสตร์ ม.ราชภัฏสุราษฎร์ธานี
+    </div>
+  </aside>
+
+  <header class="gradient-header text-white pt-14 pb-10 sm:py-9 px-4 shadow-xl">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex items-center justify-between gap-3 mb-4 pl-10 sm:pl-0">
+        <a href="index.html"
+          class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl border border-white/25 transition">
+          ← กลับหน้าหลัก
+        </a>
+        <span class="bg-white/15 px-3 py-1 rounded-full text-xs border border-white/20">
+          ติดต่อประสานงาน (SRU)
+        </span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 text-center sm:text-left">
+        <div class="dukdik mascot-badge w-20 h-20 rounded-full flex items-center justify-center p-2 shrink-0">
+          <img src="CA484C24-4A85-4DFC-8270-EBBDDE3CBB9F.png" alt="มาสคอตน้องครกเครื่องแกง"
+            class="w-full h-full object-contain" />
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-bold leading-snug">
+            ช่องทางการติดต่อวิสาหกิจชุมชนและผู้จัดทำ
+          </h1>
+          <p class="mt-1 text-sm sm:text-base font-semibold text-amber-200">
+            กลุ่มเครื่องแกง บ้านใหม่นิคม หมู่ที่ 7 ต.ขุนทะเล อ.เมือง จ.สุราษฎร์ธานี
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl w-full mx-auto px-4 -mt-5 space-y-6 pb-12 flex-1">
+
+    <!-- การ์ดเพจและช่องทางติดต่อหลักของกลุ่ม -->
+    <section class="bg-white rounded-2xl shadow-md p-6 border border-orange-100">
+      <div class="flex flex-col sm:flex-row items-center gap-5">
+        <img src="สกรีนช็อต 2026-12-17 192133.png" alt="เครื่องแกง บ้านใหม่นิคม"
+          class="w-36 h-36 rounded-2xl object-cover border border-orange-200 shadow-sm shrink-0" />
+
+        <div class="flex-1 text-center sm:text-left space-y-2.5 w-full">
+          <span class="inline-block text-xs font-semibold bg-orange-100 text-orange-900 px-3 py-0.5 rounded-full">
+            สะอาด รสชาติแกงใต้ ไร้สารกันบูด
+          </span>
+          <h2 class="text-xl font-bold text-gray-800">เครื่องแกง บ้านใหม่นิคม</h2>
+          <p class="text-sm text-gray-600">
+            เบอร์โทรติดต่อ: <a href="tel:0887871436" class="font-bold text-green-700 hover:underline">088-787-1436</a>
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
+            <a href="https://www.facebook.com/share/1Dv9iskDe5/?mibextid=wwXIfr"
+              target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
+              📘 ไปที่เพจ Facebook กลุ่ม
+            </a>
+            <a href="tel:0887871436"
+              class="inline-flex items-center gap-1.5 bg-green-700 hover:bg-green-800 text-white text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
+              📞 โทร 088-787-1436
+            </a>
+            <button type="button" onclick="copyContactText('0887871436', 'คัดลอกเบอร์โทร 088-787-1436 แล้ว')"
+              class="inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 text-xs font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
+              📋 คัดลอกเบอร์
+            </button>
+          </div>
+          <p id="contact-copy-msg" class="text-xs text-green-700 font-medium min-h-[16px]"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- ที่ตั้งกลุ่มและหน่วยงาน -->
+      <div class="bg-white rounded-2xl shadow-sm p-6 border border-orange-100 space-y-3">
+        <h2 class="text-lg font-bold text-gray-800">📍 ที่ตั้งกลุ่มเครื่องแกง</h2>
+        <p class="text-sm text-gray-700 leading-relaxed">
+          วิสาหกิจชุมชนบ้านใหม่นิคม กลุ่มผลิตเครื่องแกงเพื่อจำหน่าย<br />
+          หมู่ที่ 7 ตำบลขุนทะเล อำเภอเมือง จังหวัดสุราษฎร์ธานี
+        </p>
+        <p class="text-xs text-gray-500">
+          โครงการนักศึกษารัฐประศาสนศาสตร์ มหาวิทยาลัยราชภัฏสุราษฎร์ธานี (SRU)
+        </p>
+        <div class="pt-1 flex flex-wrap gap-2">
+          <a href="https://www.google.com/maps/search/?api=1&query=บ้านใหม่นิคม+ตำบลขุนทะเล+อำเภอเมือง+สุราษฎร์ธานี"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 bg-green-700 hover:bg-green-800 text-white text-xs font-semibold px-4 py-2 rounded-xl transition">
+            🗺️ เปิดดูใน Google Maps
+          </a>
+          <a href="gallery.html"
+            class="inline-flex items-center gap-1.5 bg-orange-50 hover:bg-orange-100 text-orange-900 border border-orange-200 text-xs font-semibold px-4 py-2 rounded-xl transition">
+            🖼️ ดูภาพพื้นที่จริง
+          </a>
+        </div>
+      </div>
+
+      <!-- ช่องทางโอนเงินโครงการ -->
+      <div class="bg-white rounded-2xl shadow-sm p-6 border border-orange-100 space-y-3">
+        <h2 class="text-lg font-bold text-gray-800">🏦 ช่องทางโอนเงินสมทบทุน</h2>
+        <div class="text-sm text-gray-700 space-y-1">
+          <p><span class="text-gray-500">ธนาคารกสิกรไทย:</span> <strong class="text-gray-900">1991588619</strong></p>
+          <p><span class="text-gray-500">ชื่อบัญชี:</span> นางสาว สกฤตยา เล็กชม</p>
+          <p><span class="text-gray-500">พร้อมเพย์โครงการ:</span> <strong class="text-gray-900">0849980851</strong></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="copyContactText('1991588619', 'คัดลอกเลขบัญชี 1991588619 แล้ว')"
+            class="bg-amber-400/90 hover:bg-amber-400 text-gray-950 text-xs font-semibold py-2 px-3 rounded-xl transition cursor-pointer">
+            📋 คัดลอกเลขบัญชี
+          </button>
+          <button type="button" onclick="copyContactText('0849980851', 'คัดลอกพร้อมเพย์ 0849980851 แล้ว')"
+            class="bg-green-50 hover:bg-green-100 text-green-900 border border-green-200 text-xs font-semibold py-2 px-3 rounded-xl transition cursor-pointer">
+            📋 คัดลอกพร้อมเพย์
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ทีมผู้จัดทำโครงการ -->
+    <section class="bg-white rounded-2xl shadow-sm p-6 border border-orange-100 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-bold text-gray-800">👥 ทีมผู้จัดทำโครงการ</h2>
+        <span class="text-xs bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-medium">
+          สาขารัฐประศาสนศาสตร์ SRU
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="flex items-center gap-3 bg-orange-50/50 p-3 rounded-2xl border border-orange-100">
+          <img src="สกรีนช็อต 2026-12-17 182249.png" alt="บุญฤทธิ์ บัวลอย"
+            class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm shrink-0" />
+          <div>
+            <p class="text-sm font-bold text-gray-800">บุญฤทธิ์ บัวลอย</p>
+            <span class="inline-block mt-0.5 text-[11px] bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-medium">
+              ผู้จัดทำ / ระบบ
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 bg-orange-50/50 p-3 rounded-2xl border border-orange-100">
+          <img src="สกรีนช็อต 2026-12-17 182046.png" alt="นางสาว สกฤตยา เล็กชม"
+            class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm shrink-0" />
+          <div>
+            <p class="text-sm font-bold text-gray-800">นางสาว สกฤตยา เล็กชม</p>
+            <span class="inline-block mt-0.5 text-[11px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full font-medium">
+              ผู้จัดทำ
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 bg-orange-50/50 p-3 rounded-2xl border border-orange-100">
+          <img src="สกรีนช็อต 2026-12-17 182115.png" alt="นางสาว ศิริวรรณ บุญพา"
+            class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm shrink-0" />
+          <div>
+            <p class="text-sm font-bold text-gray-800">นางสาว ศิริวรรณ บุญพา</p>
+            <span class="inline-block mt-0.5 text-[11px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full font-medium">
+              ผู้จัดทำ
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 bg-orange-50/50 p-3 rounded-2xl border border-orange-100">
+          <img src="สกรีนช็อต 2026-12-17 182106.png" alt="นางสาว วรรวิษา ถุงทอง"
+            class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm shrink-0" />
+          <div>
+            <p class="text-sm font-bold text-gray-800">นางสาว วรรวิษา ถุงทอง</p>
+            <span class="inline-block mt-0.5 text-[11px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full font-medium">
+              ผู้จัดทำ
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+      <a href="index.html"
+        class="inline-flex items-center justify-center gap-2 bg-green-700 hover:bg-green-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition shadow-sm">
+        ← กลับหน้าหลักสมทบทุน
+      </a>
+      <a href="expenses.html"
+        class="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition shadow-sm">
+        🧾 ดูรายการใช้จ่าย
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="bg-green-950 text-green-200 text-center py-6 mt-8 text-sm">
+    <p class="font-medium text-white mb-1">"ร่วมเป็นพลังเล็กๆ เพื่อการพัฒนาชุมชนของเรา"</p>
+    <p>สาขารัฐประศาสนศาสตร์ มหาวิทยาลัยราชภัฏสุราษฎร์ธานี (SRU)</p>
+  </footer>
+
+  <script>
+    function toggleMenu(open) {
+      const drawer = document.getElementById('side-menu');
+      const backdrop = document.getElementById('menu-backdrop');
+      if (open) {
+        drawer.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') toggleMenu(false);
+    });
+
+    async function copyContactText(text, successMsg) {
+      const msgEl = document.getElementById('contact-copy-msg');
+      try {
+        await navigator.clipboard.writeText(text);
+        if (msgEl) msgEl.innerText = successMsg;
+      } catch (err) {
+        const temp = document.createElement('input');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        if (msgEl) msgEl.innerText = successMsg;
+      }
+    }
+  </script>
+</body>
+</html>
