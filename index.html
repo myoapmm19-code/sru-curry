@@ -310,29 +310,65 @@
 
   <!-- หน้าต่างเล็กๆ น่ารักกลางจอสำหรับผู้จัดทำโครงการ -->
   <div id="creators-modal" class="fixed inset-0 bg-black/55 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
-    <div class="pop-cute bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border-2 border-amber-200 relative">
-      <div class="dukdik mx-auto w-16 h-16 bg-amber-50 rounded-2xl border border-amber-200 flex items-center justify-center p-1.5 shadow-sm">
+    <div class="pop-cute bg-white rounded-3xl max-w-sm w-full p-5 text-center shadow-2xl border-2 border-amber-200 relative max-h-[90vh] overflow-y-auto">
+      <div class="dukdik mx-auto w-14 h-14 bg-amber-50 rounded-2xl border border-amber-200 flex items-center justify-center p-1.5 shadow-sm">
         <img src="CA484C24-4A85-4DFC-8270-EBBDDE3CBB9F.png" alt="มาสคอตผู้จัดทำ"
           class="w-full h-full object-contain" />
       </div>
 
-      <span class="inline-block mt-3 text-[11px] font-semibold bg-amber-100 text-amber-900 px-3 py-0.5 rounded-full">
+      <span class="inline-block mt-2.5 text-[11px] font-semibold bg-amber-100 text-amber-900 px-3 py-0.5 rounded-full">
         👥 ผู้จัดทำโครงการ
       </span>
-      <h3 class="text-base font-bold text-gray-800 mt-1.5">กลุ่มเครื่องแกง บ้านใหม่นิคม (SRU)</h3>
-      <p class="text-xs text-gray-500 mt-0.5">สาขารัฐประศาสนศาสตร์ ม.ราชภัฏสุราษฎร์ธานี</p>
+      <h3 class="text-base font-bold text-gray-800 mt-1">กลุ่มเครื่องแกง บ้านใหม่นิคม (SRU)</h3>
+      <p class="text-xs text-gray-500">สาขารัฐประศาสนศาสตร์ ม.ราชภัฏสุราษฎร์ธานี</p>
 
-      <div class="mt-3.5 rounded-2xl overflow-hidden border border-orange-100 bg-orange-50/40">
-        <img src="IMG_1774.jpg" alt="รูปผู้จัดทำและบรรยากาศโครงการ"
-          class="w-full h-36 object-cover" />
-        <div class="p-3 text-left space-y-1.5 text-xs text-gray-700">
-          <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-orange-100">
-            <span class="font-semibold text-gray-800">Bonyarit Bualoy</span>
-            <span class="text-[11px] bg-green-50 text-green-800 px-2 py-0.5 rounded-full font-medium">ผู้จัดทำ / ระบบ</span>
+      <div class="mt-3.5 space-y-2 text-left">
+        <!-- 1. บุญฤทธิ์ บัวลอย -->
+        <div class="flex items-center gap-3 bg-orange-50/60 p-2.5 rounded-2xl border border-orange-100">
+          <img src="image_8ad3c0.jpg" alt="บุญฤทธิ์ บัวลอย"
+            class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm shrink-0" />
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold text-gray-800 truncate">บุญฤทธิ์ บัวลอย</p>
+            <span class="inline-block mt-0.5 text-[10px] bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-medium">
+              ผู้จัดทำ / ระบบ
+            </span>
           </div>
-          <p class="text-[11px] text-gray-500 px-1 pt-0.5">
-            พื้นที่: หมู่ที่ 7 บ้านใหม่นิคม ต.ขุนทะเล อ.เมือง จ.สุราษฎร์ธานี
-          </p>
+        </div>
+
+        <!-- 2. นางสาว สกฤตยา เล็กชม -->
+        <div class="flex items-center gap-3 bg-orange-50/60 p-2.5 rounded-2xl border border-orange-100">
+          <img src="สกรีนช็อต 2026-12-17 182046.png" alt="นางสาว สกฤตยา เล็กชม"
+            class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm shrink-0" />
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold text-gray-800 truncate">นางสาว สกฤตยา เล็กชม</p>
+            <span class="inline-block mt-0.5 text-[10px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full font-medium">
+              ผู้จัดทำ
+            </span>
+          </div>
+        </div>
+
+        <!-- 3. นางสาว ศิริวรรณ บุญพา -->
+        <div class="flex items-center gap-3 bg-orange-50/60 p-2.5 rounded-2xl border border-orange-100">
+          <img src="image_8acfff.png" alt="นางสาว ศิริวรรณ บุญพา"
+            class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm shrink-0" />
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold text-gray-800 truncate">นางสาว ศิริวรรณ บุญพา</p>
+            <span class="inline-block mt-0.5 text-[10px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full font-medium">
+              ผู้จัดทำ
+            </span>
+          </div>
+        </div>
+
+        <!-- 4. นางสาว วรรวิษา ถุงทอง -->
+        <div class="flex items-center gap-3 bg-orange-50/60 p-2.5 rounded-2xl border border-orange-100">
+          <img src="สกรีนช็อต 2026-12-17 182106.jpg" alt="นางสาว วรรวิษา ถุงทอง"
+            class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm shrink-0" />
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold text-gray-800 truncate">นางสาว วรรวิษา ถุงทอง</p>
+            <span class="inline-block mt-0.5 text-[10px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full font-medium">
+              ผู้จัดทำ
+            </span>
+          </div>
         </div>
       </div>
 
