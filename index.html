@@ -257,7 +257,7 @@
       </div>
     </section>
 
-    <!-- ประวัติรายการโอน -->
+    <!-- ประวัติรายการโอน + ช่องค้นหา -->
     <section id="section-history" class="bg-white rounded-2xl shadow-sm p-6 border border-orange-100 scroll-mt-6">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <h2 class="text-lg font-bold text-gray-800">ประวัติรายการโอน (ยืนยันแล้ว)</h2>
@@ -272,6 +272,18 @@
           </button>
         </div>
       </div>
+
+      <!-- ช่องค้นหาชื่อผู้โอน / หมายเหตุ -->
+      <div class="relative mb-4">
+        <input type="text" id="search-input" oninput="draw()" placeholder="🔍 ค้นหาชื่อผู้โอน หรือหมายเหตุ..."
+          class="w-full pl-3.5 pr-20 py-2 text-sm border border-gray-200 rounded-xl bg-orange-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-600 transition" />
+        <button type="button" id="clear-search-btn" onclick="clearSearch()"
+          class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-gray-500 hover:text-gray-800 bg-gray-100 hover:bg-gray-200 px-2.5 py-1 rounded-lg transition cursor-pointer">
+          ล้าง
+        </button>
+      </div>
+      <p id="search-summary" class="text-xs text-gray-500 mb-2 hidden"></p>
+
       <div id="list-box" class="divide-y divide-gray-100">
         <p class="text-center py-6 text-gray-400 text-sm">กำลังโหลดข้อมูลจากชีต...</p>
       </div>
@@ -279,6 +291,7 @@
 
   </main>
 
+  <!-- หน้าต่าง QR พร้อมเพย์ -->
   <div id="qr-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
       <div class="dukdik inline-block bg-amber-100 text-amber-800 text-xs font-semibold px-3 py-1 rounded-full">
@@ -292,13 +305,19 @@
         <div id="qr-box" class="p-3 bg-white border border-gray-200 rounded-xl"></div>
       </div>
 
-      <p class="text-xs text-gray-700 font-semibold">ธนาคารกสิกร 1991588619</p>
+      <button type="button" onclick="downloadQrImage()"
+        class="w-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-semibold py-2 rounded-xl transition cursor-pointer text-xs">
+        ⬇️ ดาวน์โหลดรูป QR Code (.PNG)
+      </button>
+      <p id="qr-download-msg" class="text-[11px] text-green-700 mt-1 min-h-[16px]"></p>
+
+      <p class="text-xs text-gray-700 font-semibold mt-1">ธนาคารกสิกร 1991588619</p>
       <p class="text-xs text-gray-600 font-medium mt-0.5">นางสาว สกฤตยา เล็กชม</p>
       <p class="text-[11px] text-amber-700 mt-2">
         หมายเหตุ: หากปิดหน้าต่างนี้โดยไม่กดยืนยัน ระบบจะไม่บันทึกรายการและไม่บวกยอดรวมครับ
       </p>
 
-      <div class="mt-5 space-y-2">
+      <div class="mt-4 space-y-2">
         <button type="button" id="confirm-paid-btn" onclick="confirmAndSaveDonation()"
           class="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-2.5 rounded-xl transition cursor-pointer">
           ยืนยันว่าโอนแล้ว (บันทึกลงชีต)
@@ -320,7 +339,7 @@
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGh633Vzw3IEM5wrkLOPi204cDYSUkvkWwCM43wEVLNbFuJobwj8ZOwVE6bKjRqWczpw/exec';
     const PROMPTPAY_ID = '0849980851';
     const GOAL = 4000;
-    const ADMIN_CODE = 'sru4000'; // เปลี่ยนรหัสแอดมินได้ที่นี่ครับ
+    const ADMIN_CODE = 'sru4000';
     let items = [];
     let pendingDonation = null;
     let isAdminUnlocked = false;
@@ -374,6 +393,35 @@
       }
     }
 
+    function downloadQrImage() {
+      const qrBox = document.getElementById('qr-box');
+      const msgEl = document.getElementById('qr-download-msg');
+      const img = qrBox.querySelector('img');
+      const canvas = qrBox.querySelector('canvas');
+
+      let dataUrl = '';
+      if (canvas) {
+        dataUrl = canvas.toDataURL('image/png');
+      } else if (img && img.src) {
+        dataUrl = img.src;
+      }
+
+      if (!dataUrl) {
+        if (msgEl) msgEl.innerText = 'ยังไม่พบไฟล์ QR ให้ดาวน์โหลดครับ';
+        return;
+      }
+
+      const amtPart = pendingDonation ? `_${pendingDonation.amount}baht` : '';
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = `promptpay-qr-sru-curry${amtPart}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      if (msgEl) msgEl.innerText = 'ดาวน์โหลดรูป QR Code แล้วครับ';
+    }
+
     function toggleAdminMode() {
       const btn = document.getElementById('admin-toggle-btn');
       if (isAdminUnlocked) {
@@ -392,6 +440,12 @@
       } else {
         alert('รหัสแอดมินไม่ถูกต้องครับ');
       }
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('search-input');
+      if (input) input.value = '';
+      draw();
     }
 
     function esc(text) {
@@ -469,6 +523,8 @@
 
       const modal = document.getElementById('qr-modal');
       const qrBox = document.getElementById('qr-box');
+      const dlMsg = document.getElementById('qr-download-msg');
+      if (dlMsg) dlMsg.innerText = '';
       qrBox.innerHTML = '';
 
       document.getElementById('qr-donor-name').innerText = `ผู้โอน: ${name}`;
@@ -558,13 +614,44 @@
           ? `ขาดอีก ฿ ${remaining.toLocaleString()} จะครบเป้าหมาย`
           : 'ครบเป้าหมาย ฿ 4,000 แล้วครับ!';
 
+      const searchEl = document.getElementById('search-input');
+      const clearBtn = document.getElementById('clear-search-btn');
+      const summaryEl = document.getElementById('search-summary');
+      const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
+
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', !query);
+      }
+
+      const filtered = query
+        ? items.filter((x) =>
+            String(x.name || '').toLowerCase().includes(query) ||
+            String(x.message || '').toLowerCase().includes(query)
+          )
+        : items;
+
+      if (summaryEl) {
+        if (query) {
+          summaryEl.classList.remove('hidden');
+          summaryEl.innerText = `พบ ${filtered.length} รายการ จากทั้งหมด ${items.length} รายการ (คำค้นหา: "${searchEl.value.trim()}")`;
+        } else {
+          summaryEl.classList.add('hidden');
+          summaryEl.innerText = '';
+        }
+      }
+
       const box = document.getElementById('list-box');
       if (items.length === 0) {
         box.innerHTML = '<p class="text-center py-6 text-gray-400 text-sm">ยังไม่มีรายการโอน</p>';
         return;
       }
 
-      box.innerHTML = items.map((x) => `
+      if (filtered.length === 0) {
+        box.innerHTML = '<p class="text-center py-6 text-gray-400 text-sm">ไม่พบรายการที่ตรงกับคำค้นหาครับ</p>';
+        return;
+      }
+
+      box.innerHTML = filtered.map((x) => `
         <div class="py-3.5 flex items-center justify-between gap-4">
           <div>
             <p class="font-semibold text-gray-800">${esc(x.name || 'ไม่ระบุชื่อ')}</p>
@@ -594,37 +681,3 @@
         const data = await res.json();
         items = Array.isArray(data.items) ? data.items : [];
         draw();
-      } catch (err) {
-        box.innerHTML = '<p class="text-center py-6 text-red-500 text-sm">ยังดึงข้อมูลจากชีตไม่ได้ ลองกดรีเฟรชข้อมูลอีกครั้งครับ</p>';
-      }
-    }
-
-    async function deleteRow(rowIndex) {
-      if (!isAdminUnlocked) return;
-      if (!confirm('ต้องการลบรายการนี้ใช่ไหมครับ?')) return;
-      try {
-        await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'delete', rowIndex })
-        });
-        setTimeout(() => loadFromSheet(false), 1200);
-      } catch (err) {}
-    }
-
-    document.getElementById('add-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('name-input').value.trim();
-      const amount = Number(document.getElementById('amount-input').value);
-      const message = document.getElementById('note-input').value.trim();
-      if (!name || !amount || amount <= 0) return;
-
-      openQrModal(name, amount, message);
-    });
-
-    loadFromSheet(true);
-    setInterval(() => loadFromSheet(false), 10000);
-  </script>
-</body>
-</html>
